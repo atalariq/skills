@@ -3,7 +3,9 @@
 ## Active context
 
 This project is a collection of agent skills for OpenCode and Hermes.
-Current focus: reshaping grill- skills into `grill-idea` and `grill-plan`.
+Compliant with agentskills.io spec (15 skills, all validated).
+
+When the user asks to create, review, or improve a skill — or says "grill this proposal" — always invoke `manage-skills` first. It handles proposal review, skill creation, and structural changes.
 
 ## Domain vocabulary
 
