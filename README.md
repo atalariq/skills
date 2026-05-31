@@ -139,6 +139,8 @@ code review (optional)
 |-------|-------------|
 | [`improve-codebase`](skills/improve-codebase/SKILL.md) | Surface architectural friction, propose deepening opportunities — with HTML report. |
 | [`api-design-review`](skills/api-design-review/SKILL.md) | Checklist-based API design review: naming, HTTP semantics, errors, auth, pagination. |
+| [`code-review`](skills/code-review/SKILL.md) | Review agent-generated code for spec compliance, test quality, and architectural alignment. |
+| [`adr`](skills/adr/SKILL.md) | Create lightweight Architecture Decision Records for design decisions. |
 
 ### DevOps
 | Skill | Description |
@@ -152,6 +154,7 @@ code review (optional)
 | Skill | Description |
 |-------|-------------|
 | [`git-guardrails`](skills/git-guardrails/SKILL.md) | Block destructive git commands — Opencode plugin (.ts) + Hermes shell hook (.sh). |
+| [`worktree`](skills/worktree/SKILL.md) | Create, list, and remove git worktrees for isolated feature development. |
 
 ### Productivity
 | Skill | Description |
