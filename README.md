@@ -19,7 +19,7 @@ Requires the [`skills` CLI](https://github.com/vercel-labs/skills) (from Vercel)
 These skills form a pipeline from project setup through design, planning, and implementation:
 
 ```text
-setup-workflow  →  [grill-idea]  →  grill-plan  →  to-prd  →  api-design-review  →  vertical-slice  →  to-issues  →  tdd
+setup-workflow  →  [grill-idea]  →  grill-plan  →  write-prd  →  api-design-review  →  vertical-slice  →  write-todo  →  test-driven-dev
    (framework       (ideation,       (plan check)    (spec)      (endpoint check)     (slice verify)    (breakdown)   (implement)
     + config)        optional)
 ```
@@ -27,11 +27,11 @@ setup-workflow  →  [grill-idea]  →  grill-plan  →  to-prd  →  api-design
 1. **[`setup-workflow`](skills/setup-workflow/SKILL.md)** — Scaffold framework + config: AGENTS.md, specs/, adrs/, PLAN.md, issue tracker, triage labels, domain docs. Run first on any new repo.
 2. **[`grill-idea`](skills/grill-me/SKILL.md)** — Brainstorm, ideate, or validate an idea. Use when you don't know what to build, or want to check if an idea is worth pursuing. (Optional — skip if you already have a concrete plan.)
 3. **[`grill-plan`](skills/grill-plan/SKILL.md)** — Stress-test your plan against the domain model, sharpen terminology, update CONTEXT.md inline as decisions crystallize.
-4. **[`to-prd`](skills/to-prd/SKILL.md)** — Synthesize a PRD from the conversation context and publish it to your issue tracker.
+4. **[`write-prd`](skills/write-prd/SKILL.md)** — Synthesize a PRD from the conversation context and publish it to your issue tracker.
 5. **[`api-design-review`](skills/api-design-review/SKILL.md)** — Verify API design decisions before issues are created (naming, HTTP semantics, auth, pagination, error format).
 6. **[`vertical-slice`](skills/vertical-slice/SKILL.md)** — Enforcement gate: ensure every issue is a true vertical slice before publishing.
-7. **[`to-issues`](skills/to-issues/SKILL.md)** — Break the PRD into independently-grabbable issues using tracer-bullet vertical slices (HITL vs AFK).
-8. **[`tdd`](skills/tdd/SKILL.md)** — Implement each issue with RED-GREEN-REFACTOR. Test behavior, not implementation. TS examples + Go appendix.
+7. **[`write-todo`](skills/write-todo/SKILL.md)** — Break the PRD into independently-grabbable issues using tracer-bullet vertical slices (HITL vs AFK).
+8. **[`test-driven-dev`](skills/test-driven-dev/SKILL.md)** — Implement each issue with RED-GREEN-REFACTOR. Test behavior, not implementation. TS examples + Go appendix.
 
 
 
@@ -53,9 +53,9 @@ setup-workflow  →  [grill-idea]  →  grill-plan  →  to-prd  →  api-design
   (Hermes)         │
                     └──→ grill-plan ──→ Stress-test requirements
                               │
-                              ├──→ to-prd ──→ PRD (spec artifact)
+                              ├──→ write-prd ──→ PRD (spec artifact)
                               ├──→ api-design-review ──→ API contract
-                              └──→ to-issues ──→ Vertical slice tasks
+                              └──→ write-todo ──→ Vertical slice tasks
   ─────────────────────────────────────────────────────────────────
                               │
   EXECUTION ──→ Superpowers ──→ brainstorm → worktree → TDD → implement
@@ -93,11 +93,11 @@ Hermes (Riqa)                          OpenCode (+ plugins)
 ─────────────                          ─────────────────────
 grill-idea (ideation)                  - brainstorm
 grill-plan (plan validation)           - worktree
-to-prd                                 - TDD
+write-prd                                 - TDD
 api-design-review                      - subagents
-to-issues                              - review
+write-todo                              - review
 setup-workflow                         - finish branch
-handoff
+session-save
 code review (optional)
 ```
 
@@ -125,19 +125,19 @@ code review (optional)
 |-------|-------------|
 | [`grill-idea`](skills/grill-me/SKILL.md) | Brainstorm, ideate, and validate project ideas. Use when user needs to figure out what to build or check if an idea is worth pursuing. |
 | [`grill-plan`](skills/grill-plan/SKILL.md) | Grilling + update CONTEXT.md and ADRs inline as decisions crystallize. |
-| [`to-prd`](skills/to-prd/SKILL.md) | Synthesize PRD from conversation context → publish to issue tracker. |
-| [`to-issues`](skills/to-issues/SKILL.md) | Break PRD into vertical slice issues (tracer bullets). |
+| [`write-prd`](skills/write-prd/SKILL.md) | Synthesize PRD from conversation context → publish to issue tracker. |
+| [`write-todo`](skills/write-todo/SKILL.md) | Break PRD into vertical slice issues (tracer bullets). |
 
 ### Coding
 | Skill | Description |
 |-------|-------------|
-| [`tdd`](skills/tdd/SKILL.md) | RED-GREEN-REFACTOR loop. TS examples + Go appendix. |
+| [`test-driven-dev`](skills/test-driven-dev/SKILL.md) | RED-GREEN-REFACTOR loop. TS examples + Go appendix. |
 | [`vertical-slice`](skills/vertical-slice/SKILL.md) | Pre-publish checklist: verify every issue is a true vertical slice. |
 
 ### Architecture
 | Skill | Description |
 |-------|-------------|
-| [`improve-codebase-architecture`](skills/improve-codebase-architecture/SKILL.md) | Surface architectural friction, propose deepening opportunities — with HTML report. |
+| [`improve-codebase`](skills/improve-codebase/SKILL.md) | Surface architectural friction, propose deepening opportunities — with HTML report. |
 | [`api-design-review`](skills/api-design-review/SKILL.md) | Checklist-based API design review: naming, HTTP semantics, errors, auth, pagination. |
 
 ### DevOps
@@ -155,7 +155,7 @@ code review (optional)
 ### Productivity
 | Skill | Description |
 |-------|-------------|
-| [`handoff`](skills/handoff/SKILL.md) | Compact the current conversation into a handoff document for the next session. |
+| [`session-save`](skills/session-save/SKILL.md) | Compact the current conversation into a handoff document for the next session. |
 | [`manage-skills`](skills/manage-skills/SKILL.md) | Create new skills, review existing ones, or get grilled on skill design. |
 
 ## Quick Walkthrough
@@ -200,7 +200,7 @@ and a lifecycle (active, revoked). One user can have multiple active keys.
 ### 3. Produce a PRD
 
 ```
-/to-prd
+/write-prd
 ```
 
 The agent synthesizes everything from the conversation into a structured PRD:
@@ -228,7 +228,7 @@ You fix these, then proceed.
 ### 5. Break into issues
 
 ```
-/to-issues
+/write-todo
 ```
 
 The agent drafts vertical slices and quizzes you:
@@ -245,7 +245,7 @@ Before publishing, the agent silently runs `vertical-slice` to verify each issue
 ### 6. Implement with TDD
 
 ```
-/tdd
+/test-driven-dev
 ```
 
 For issue #1 ("POST /api-keys — create with scope and expiry"):
@@ -315,11 +315,11 @@ Several skills adapted from [mattpocock/skills](https://github.com/mattpocock/sk
 | `setup-workflow` | adapted from `setup-matt-pocock-skills` + `setup-skills` merge |
 | `grill-idea` | evolved from `grill-me` (direct copy, reworked as ideation tool) |
 | `grill-plan` | adapted (added domain-term-only rule) |
-| `to-prd` | adapted (`/setup-workflow` + auto-run fallback) |
-| `to-issues` | adapted (`/setup-workflow` + auto-run fallback) |
-| `tdd` | adapted (Go appendix added) |
-| `improve-codebase-architecture` | adapted (cross-refs fixed, Explore generalized) |
-| `handoff` | direct copy (already generic) |
+| `write-prd` | adapted (`/setup-workflow` + auto-run fallback) |
+| `write-todo` | adapted (`/setup-workflow` + auto-run fallback) |
+| `test-driven-dev` | adapted (Go appendix added) |
+| `improve-codebase` | adapted (cross-refs fixed, Explore generalized) |
+| `session-save` | direct copy (already generic) |
 | `manage-skills` | expanded from `write-a-skill` (added review + grill modes) |
 
 Original skills: `vertical-slice`, `api-design-review`, `git-guardrails`, `manage-skills`, DevOps placeholders.

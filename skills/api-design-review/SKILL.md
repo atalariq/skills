@@ -1,13 +1,13 @@
 ---
 name: api-design-review
-description: Checklist-based review of API design decisions before implementation begins. Run between to-prd and to-issues to catch naming inconsistencies, missing pagination, auth gaps, and breaking-change risks early.
+description: Checklist-based review of API design decisions before implementation begins. Run between write-prd and write-todo to catch naming inconsistencies, missing pagination, auth gaps, and breaking-change risks early.
 ---
 
 # API Design Review
 
 Review the API design described in the current PRD or implementation plan against this checklist. Do NOT parse OpenAPI/Swagger specs — use reasoning against the checklist items.
 
-Run this automatically between `to-prd` (after implementation decisions are drafted) and `to-issues` (before issues are published). Scope is per feature, not a full API audit.
+Run this automatically between `write-prd` (after implementation decisions are drafted) and `write-todo` (before issues are published). Scope is per feature, not a full API audit.
 
 ## Checklist
 
@@ -59,7 +59,7 @@ For each endpoint in the proposed feature, verify:
 
 ## On Failure
 
-If any item fails, flag it explicitly to the user before proceeding to `to-issues`. Do not silently pass a design with known issues.
+If any item fails, flag it explicitly to the user before proceeding to `write-todo`. Do not silently pass a design with known issues.
 
 Example output:
 
@@ -68,7 +68,7 @@ Example output:
 > 2. **Pagination**: `GET /users` returns all results — add cursor-based pagination
 > 3. **Auth**: `GET /users/:id/email` exposes PII without auth check — requires `user:read` scope
 >
-> Proceed to `to-issues` after these are resolved.
+> Proceed to `write-todo` after these are resolved.
 
 ## Auto-Chain
 

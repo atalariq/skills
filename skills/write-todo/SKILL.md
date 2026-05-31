@@ -1,6 +1,6 @@
 ---
-name: to-issues
-description: Break a plan, spec, or PRD into independently-grabbable issues on the project issue tracker using tracer-bullet vertical slices. Use when user wants to convert a plan into issues, create implementation tickets, or break down work into issues.
+name: write-todo
+description: Break a plan, spec, or PRD into independently-grabbable issues on the project issue tracker using tracer-bullet vertical slices. Use when user wants to convert a plan into issues, create implementation tickets, or break down work into tasks.
 ---
 
 # To Issues
@@ -87,5 +87,5 @@ Do NOT close or modify any parent issue.
 After all issues are published to the tracker:
 
 1. Present the final breakdown summary to the user (titles, types, blockers).
-2. Say: "Issues are created. You can start implementing with `/tdd`. Each issue is designed for a RED-GREEN-REFACTOR cycle."
-3. Do NOT auto-load `tdd` — the user decides when to start implementing.
+2. Say: "Issues are created. You can start implementing with `/test-driven-dev`. Each issue is designed for a RED-GREEN-REFACTOR cycle."
+3. Do NOT auto-load `test-driven-dev` — the user decides when to start implementing.

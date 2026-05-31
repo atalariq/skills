@@ -212,16 +212,19 @@ End the grill session by asking: "What's the one thing you'd change about this s
 
 ### Post-Grill Execution
 
-After the grill session, if the user confirms any changes, execute them immediately — don't propose to "do it later" or ask for separate permission to proceed. The user's pattern is: grill one proposal at a time, implement right away, then move to the next.
+After the user explicitly confirms ("eksekusi", "go ahead", "lakukan", "realisasikan"), execute immediately. Do not propose "do it later" or ask for separate permission.
 
-**⚠️ Critical pitfall: "lanjut proposal X" / "next proposal" means START A GRILL, not execute.** The user saying "lanjut proposal B" or "next proposal" is a signal to present and discuss the NEXT proposal — not a signal to skip straight to implementation. The execution trigger is explicit language like "eksekusi", "go ahead", "lakukan", "implement this", "realisasikan". Until you hear that, stay in discussion mode.
+#### Single-Skill Changes (one file)
+Apply patches directly via `skill_manage(action='patch')`.
 
-Correct flow:
-1. User signals interest in a proposal → present the proposal with analysis
-2. User asks questions, you discuss design decisions together
-3. User explicitly approves execution ("eksekusi", "go ahead") → execute
-4. After execution completes, ask: "Next proposal?" → go back to step 1
+#### Structural Changes (multiple files, renames, cross-refs)
 
-For single-skill changes: apply the patch directly via `skill_manage(action='patch')`.
+When the proposal involves renaming, merging, or restructuring skills:
 
-For structural proposals (involving multiple skills or pipeline changes): handle one proposal at a time, execute it fully (update files, commit), then present the next proposal.
+1. **Plan the scope** — list every file/reference that needs changing before touching anything. Search for all occurrences of the old name using `search_files`.
+2. **Preserve git history** — use `git mv` for directory renames, not `mv` + separate delete.
+3. **Update content + paths** — name references change one way (old name → new name), path references change another (`../old-dir/file.md` → `../new-dir/file.md`). Handle separately.
+4. **Update README** — pipeline diagram, numbered steps, skill table, credits, walkthrough, architecture diagrams. These all drift independently.
+5. **Cross-reference cascade** — any skill that mentions the old name by path or content must be updated. Common files: `improve-codebase`, `setup-workflow`, `docs/agents/domain.md`, `.hermes/context.md`.
+6. **Commit per proposal** — one atomic commit per structural change so the diff tells a clear story.
+7. **Verify** — re-check all files for any remaining old-name references. Zero hits = done.

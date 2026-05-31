@@ -94,5 +94,5 @@ If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](
 When the user indicates they're done with the grilling session (or says "ok", "let's proceed", "sounds good", etc.):
 
 1. Say "I'll now synthesize this into a PRD and run the design pipeline. You'll see the issue breakdown in a moment."
-2. Load the [`to-prd`](../to-prd/SKILL.md) skill and follow its process.
+2. Load the [`write-prd`](../write-prd/SKILL.md) skill and follow its process.
 3. Do NOT ask "should I continue?" — the user has already signalled done by ending the grilling loop.

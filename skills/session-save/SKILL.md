@@ -1,5 +1,5 @@
 ---
-name: handoff
+name: session-save
 description: Compact the current conversation into a handoff document for another agent to pick up. Use when user wants to save progress, switch sessions, or prepare context for the next work session.
 argument-hint: "What will the next session be used for?"
 ---
