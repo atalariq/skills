@@ -62,7 +62,6 @@ See [error-handling.md](references/error-handling.md) for the full retry and esc
 
 After committing, suggest the next step:
 - **`code-review`** — formal review of the implementation
-- **`adr`** — if an architectural decision was made during implementation
 - **`context-sync`** — if new domain terms or conventions emerged
 
 ## Tips

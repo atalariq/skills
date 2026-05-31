@@ -13,7 +13,7 @@ Refine atalariq/skills as a lightweight, token-efficient alternative to superpow
 - [x] Grill skills reshape (grill-idea + grill-plan)
 - [x] Skill renames (avoid mattpocock collision)
 - [x] Session save/load, context-sync
-- [x] code-review, worktree, adr skills
+- [x] code-review, worktree skills
 - [x] implement (redesigned: continuous exec, self-review, AC cross-check)
 - [x] systematic-debugging
 - [x] tdd (RED-GREEN-REFACTOR, vertical slices, integration tests)
@@ -23,4 +23,4 @@ Refine atalariq/skills as a lightweight, token-efficient alternative to superpow
 
 ## Notes
 
-See `docs/adr/` for design decisions. See `specs/` for feature specs.
+See `docs/adr/` for design decisions.

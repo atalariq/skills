@@ -1,13 +1,13 @@
 ---
 name: setup-workflow
-description: Scaffolds per-repo multi-agent collaboration framework + tool configuration — AGENTS.md, specs/, docs/adr/, PLAN.md, issue tracker, triage labels, domain docs. Run once per repo before using other planning/execution skills.
+description: Scaffolds per-repo multi-agent collaboration framework + tool configuration — AGENTS.md, docs/adr/, PLAN.md, issue tracker, triage labels, domain docs. Run once per repo before using other planning/execution skills.
 disable-model-invocation: true
 ---
 
 # Setup Workflow — Multi-Agent Framework + Tool Config
 
 Scaffold everything a repo needs so Hermes, OpenCode, and any other agent can collaborate:
-- **Shared context** — AGENTS.md, CLAUDE.md, specs/, docs/adr/, PLAN.md, .hermes/
+- **Shared context** — AGENTS.md, CLAUDE.md, docs/adr/, PLAN.md, .hermes/
 - **Git worktree convention** — isolated feature branches
 - **Tool configuration** — issue tracker, triage labels, domain doc layout
 
@@ -19,9 +19,6 @@ This merges the old `setup-workflow` + `setup-skills` into one unified invocatio
 project/
 ├── AGENTS.md              ← shared context for ALL agents
 ├── CLAUDE.md              ← OpenCode adapter (references AGENTS.md)
-├── specs/
-│   ├── README.md          ← spec format guide
-│   └── archive/           ← completed specs
 ├── docs/adr/
 │   ├── index.md           ← ADR log
 │   └── (numbered ADRs)    ← filled as decisions are made
@@ -54,7 +51,7 @@ Check what already exists. Don't assume anything:
 - `git remote -v` — detect host (GitHub/GitLab) and infer repo
 - `AGENTS.md` — does it exist? Read it.
 - `CLAUDE.md` — does it exist? Read it.
-- `specs/` — does it exist? List contents.
+
 - `docs/adr/` — does it exist? List contents.
 - `PLAN.md` — does it exist? Read it.
 - `.hermes/` — does it exist? List contents.
@@ -81,20 +78,6 @@ Create these files:
 **AGENTS.md** — from [AGENTS_TEMPLATE.md](./references/AGENTS_TEMPLATE.md). Fill in `{{PROJECT_NAME}}`, `{{STACK}}`, `{{REPO_URL}}`.
 
 **CLAUDE.md** — from [CLAUDE_TEMPLATE.md](./references/CLAUDE_TEMPLATE.md). Fill in `{{PROJECT_NAME}}`, `{{STACK}}`.
-
-**specs/** — create directory with `README.md`:
-```markdown
-# Specs
-
-Feature specifications. One directory per feature.
-
-```
-specs/
-├── README.md
-├── api-keys/          ← feature spec
-│   └── spec-v1.md
-└── archive/           ← completed specs
-```
 
 **docs/adr/** — create directory with `index.md`:
 ```markdown
@@ -209,7 +192,7 @@ Check these are all in place:
 
 - [ ] AGENTS.md exists with `## Agent skills` block
 - [ ] CLAUDE.md exists (if project uses OpenCode)
-- [ ] specs/ exists with README.md
+
 - [ ] docs/adr/ exists with index.md
 - [ ] PLAN.md exists
 - [ ] CONTEXT.md exists (project root)

@@ -39,7 +39,7 @@ setup-workflow  →  [grill-idea]  →  grill-plan  →  write-prd  →  write-t
     + config)        optional)                                                    └── dispatch (parallel)
 ```
 
-1. **[`setup-workflow`](skills/setup-workflow/SKILL.md)** — Scaffold framework + config: AGENTS.md, specs/, docs/adr/, PLAN.md, issue tracker, triage labels, domain docs. Run first on any new repo.
+1. **[`setup-workflow`](skills/setup-workflow/SKILL.md)** — Scaffold framework + config: AGENTS.md, docs/adr/, PLAN.md, issue tracker, triage labels, domain docs. Run first on any new repo.
 2. **[`grill-idea`](skills/grill-idea/SKILL.md)** — Brainstorm, ideate, or validate an idea. (Optional — skip if you already have a concrete plan.)
 3. **[`grill-plan`](skills/grill-plan/SKILL.md)** — Stress-test your plan against the domain model. Sharpens terminology, updates CONTEXT.md and ADRs.
 4. **[`write-prd`](skills/write-prd/SKILL.md)** — Synthesize a PRD from the conversation and publish it to your issue tracker.
@@ -57,7 +57,7 @@ setup-workflow  →  [grill-idea]  →  grill-plan  →  write-prd  →  write-t
 /setup-workflow
 ```
 
-Creates AGENTS.md, specs/, docs/adr/, PLAN.md, .hermes/, and docs/agents/ (issue tracker config, triage labels, domain doc layout). Run once per repo.
+Creates AGENTS.md, docs/adr/, PLAN.md, .hermes/, and docs/agents/ (issue tracker config, triage labels, domain doc layout). Run once per repo.
 
 ### 2. Ideation — grill-idea (optional)
 
@@ -140,7 +140,7 @@ At the end of a session, run `session-save` to create a handoff document. At the
 ### Setup
 | Skill | Description |
 |-------|-------------|
-| [`setup-workflow`](skills/setup-workflow/SKILL.md) | Scaffold framework + config: AGENTS.md, specs, docs/adr, PLAN.md, issue tracker, triage labels, domain docs. Run first. |
+| [`setup-workflow`](skills/setup-workflow/SKILL.md) | Scaffold framework + config: AGENTS.md, docs/adr, PLAN.md, issue tracker, triage labels, domain docs. Run first. |
 
 ### Planning
 | Skill | Description |
@@ -163,8 +163,7 @@ At the end of a session, run `session-save` to create a handoff document. At the
 |-------|-------------|
 | [`improve-codebase`](skills/improve-codebase/SKILL.md) | Surface architectural friction, propose deepening opportunities. |
 | [`code-review`](skills/code-review/SKILL.md) | Review agent-generated code for spec compliance and test quality. |
-| [`adr`](skills/adr/SKILL.md) | Create lightweight Architecture Decision Records. |
-| [`context-sync`](skills/context-sync/SKILL.md) | Update CONTEXT.md and ADRs after a feature merge. |
+| [`context-sync`](skills/context-sync/SKILL.md)         | Update CONTEXT.md and ADRs after a feature merge.                 |
 
 ### Git
 | Skill | Description |
@@ -200,7 +199,7 @@ When you know one framework, here is how the skills map:
 | Session load                | `session-load`         | -                               | -                                                 | -                |
 | Post-merge sync             | `context-sync`         | -                               | -                                                 | -                |
 | Architecture                | `improve-codebase`     | `improve-codebase-architecture` | -                                                 | -                |
-| ADR                         | `adr`                  | -                               | -                                                 | -                |
+| ADR                         | -                     | -                               | -                                                 | -                |
 
 Several skills adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT License):
 
@@ -220,4 +219,4 @@ Several skills adapted from [mattpocock/skills](https://github.com/mattpocock/sk
 
 The pipeline structure and auto-chain convention were inspired by [OpenSpec](https://github.com/Fission-AI/OpenSpec) (spec-driven development) and [Superpowers](https://github.com/obra/superpowers) (7-step agentic methodology).
 
-Original skills: `adr`, `code-review`, `context-sync`, `dispatch`, `session-load`, `systematic-debugging`, `tdd`, `worktree`.
+Original skills: `code-review`, `context-sync`, `dispatch`, `session-load`, `systematic-debugging`, `tdd`, `worktree`.

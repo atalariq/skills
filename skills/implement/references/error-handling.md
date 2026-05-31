@@ -22,7 +22,7 @@ Stop and ask the user when:
 - **Missing context** — the issue references code, files, or concepts you cannot find
 - **Conflicting requirements** — two ACs contradict each other, or the AC contradicts existing behavior
 - **Blocked by dependency** — a required package, API, or service is unavailable
-- **Architecture decision needed** — the implementation requires a trade-off not covered by existing ADRs; suggest creating one with the `adr` skill
+- **Architecture decision needed** — the implementation requires a trade-off not covered by existing ADRs; suggest creating an ADR to record the decision
 
 ## What to Report
 
