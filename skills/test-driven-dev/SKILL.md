@@ -116,8 +116,8 @@ This skill's examples use TypeScript conventions. See bundled files for detailed
 - [mocking.md](mocking.md) — mocking guidelines
 - [refactoring.md](refactoring.md) — refactor candidates
 
-### Go (future: `tdd-go`)
-When working in Go, adapt the same philosophy with these conventions:
+### Go
+When working in Go, adapt the same philosophy with these conventions (this is an appendix within the existing skill — no separate Go TDD skill needed):
 - **Table-driven tests** — use `t.Run(name, func(t *testing.T) {...})` for test cases
 - **Race detection** — always run with `go test -race`
 - **Golden files** — use `testdata/` for expected output comparison

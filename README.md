@@ -146,6 +146,7 @@ code review (optional)
 | [`setup-ci`](skills/setup-ci/SKILL.md) | `🚧 Deferred` — scaffold CI pipeline for Go or TypeScript/Bun. |
 | [`dockerfile-review`](skills/dockerfile-review/SKILL.md) | `🚧 Deferred` — Dockerfile review checklist. |
 | [`infra-grill`](skills/infra-grill/SKILL.md) | `🚧 Deferred` — infrastructure decision grilling. |
+| [`context-sync`](skills/context-sync/SKILL.md) | Update CONTEXT.md and ADRs after a feature merge to reflect new decisions. |
 
 ### Git
 | Skill | Description |
@@ -156,6 +157,7 @@ code review (optional)
 | Skill | Description |
 |-------|-------------|
 | [`session-save`](skills/session-save/SKILL.md) | Compact the current conversation into a handoff document for the next session. |
+| [`session-load`](skills/session-load/SKILL.md) | Load a handoff document and resume context from a previous session. |
 | [`manage-skills`](skills/manage-skills/SKILL.md) | Create new skills, review existing ones, or get grilled on skill design. |
 
 ## Quick Walkthrough
