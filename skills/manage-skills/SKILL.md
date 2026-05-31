@@ -13,6 +13,10 @@ The user runs **OpenCode**, **Codex CLI**, and **Gemini CLI** as coding agents. 
 
 ### Mode 1: Create a New Skill
 
+### Cross-Platform Check (Before Creating)
+
+Before designing, read [references/multi-agent-platforms.md](references/multi-agent-platforms.md). The user runs OpenCode, Codex CLI, and Gemini CLI — skills must work on all three without assuming OpenCode-only features.
+
 ### Minimalism Check (Before Creating)
 
 **Every new skill should be justified against extending an existing umbrella.** The user's philosophy: "semakin sedikit hal yang exist, semakin mudah untuk di-maintain." Before drafting:

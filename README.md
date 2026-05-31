@@ -154,7 +154,6 @@ code review (optional)
 ### Git
 | Skill | Description |
 |-------|-------------|
-| [`git-guardrails`](skills/git-guardrails/SKILL.md) | Block destructive git commands — Opencode plugin (.ts) + Hermes shell hook (.sh). |
 | [`worktree`](skills/worktree/SKILL.md) | Create, list, and remove git worktrees for isolated feature development. |
 
 ### Productivity
@@ -292,9 +291,6 @@ git clone https://github.com/atalariq/skills
 ln -s $(pwd)/skills/setup ~/.config/opencode/skills/setup
 ln -s $(pwd)/skills/planning/grill-me ~/.config/opencode/skills/grill-me
 # ... repeat for each skill
-
-# Or install as OpenCode plugins (for git-guardrails)
-cp skills/git-guardrails/opencode-block-dangerous-git.ts .opencode/plugins/git-guardrails.ts
 ```
 
 ### Hermes Agents
@@ -306,10 +302,6 @@ git clone https://github.com/atalariq/skills
 ln -s $(pwd)/skills/setup ~/.hermes/skills/setup
 ln -s $(pwd)/skills/planning/grill-me ~/.hermes/skills/grill-me
 # ... repeat for each skill
-
-# Configure git-guardrails hook
-chmod +x skills/git-guardrails/hermes-block-dangerous-git.sh
-# Add to ~/.hermes/config.yaml hooks block
 ```
 
 ## Credits
@@ -328,7 +320,7 @@ Several skills adapted from [mattpocock/skills](https://github.com/mattpocock/sk
 | `session-save` | direct copy (already generic) |
 | `manage-skills` | expanded from `write-a-skill` (added review + grill modes) |
 
-Original skills: `vertical-slice`, `api-design-review`, `git-guardrails`, `manage-skills`, DevOps placeholders.
+Original skills: `vertical-slice`, `api-design-review`, `manage-skills`, DevOps placeholders.
 
 ## License
 
