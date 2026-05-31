@@ -32,9 +32,11 @@ cp -r skills/* /path/to/your/agent/skills/
 ## Pipeline
 
 ```text
-setup-workflow  →  [grill-idea]  →  grill-plan  →  write-prd  →  write-todo  →  implement
-   (framework       (ideation,       (plan check)    (spec)      (breakdown)   (code)
-    + config)        optional)
+                             ┌── implement (sequential)
+                             │
+setup-workflow  →  [grill-idea]  →  grill-plan  →  write-prd  →  write-todo  →  ├── tdd (test-first)
+   (framework       (ideation,       (plan check)    (spec)      (breakdown)    │
+    + config)        optional)                                                    └── dispatch (parallel)
 ```
 
 1. **[`setup-workflow`](skills/setup-workflow/SKILL.md)** — Scaffold framework + config: AGENTS.md, specs/, docs/adr/, PLAN.md, issue tracker, triage labels, domain docs. Run first on any new repo.
@@ -42,7 +44,10 @@ setup-workflow  →  [grill-idea]  →  grill-plan  →  write-prd  →  write-t
 3. **[`grill-plan`](skills/grill-plan/SKILL.md)** — Stress-test your plan against the domain model. Sharpens terminology, updates CONTEXT.md and ADRs.
 4. **[`write-prd`](skills/write-prd/SKILL.md)** — Synthesize a PRD from the conversation and publish it to your issue tracker.
 5. **[`write-todo`](skills/write-todo/SKILL.md)** — Break the PRD into independently-grabbable issues with dependency ordering. Each issue is a vertical slice (end-to-end through all layers).
-6. **[`implement`](skills/implement/SKILL.md)** — Execute an issue: set up worktree, write code, run tests, commit.
+6. **Execution** — Choose one:
+   - **[`implement`](skills/implement/SKILL.md)** — Execute an issue sequentially: confirm scope, worktree, code, tests, AC cross-check, self-review, commit.
+   - **[`tdd`](skills/tdd/SKILL.md)** — Stricter test-first discipline: RED-GREEN-REFACTOR cycle with vertical slices and integration-style tests.
+   - **[`dispatch`](skills/dispatch/SKILL.md)** — Parallel execution: dispatch independent issues to subagents running `implement` concurrently.
 
 ## Walkthrough
 
@@ -92,13 +97,19 @@ Auto-chained from grill-plan. Synthesizes everything into a structured PRD (prob
 
 Drafts issues as vertical slices (each cuts through all layers end-to-end). Quizzes you on granularity and publishes in dependency order with HITL/AFK classification.
 
-### 6. Implement — implement
+### 6. Implement — implement / tdd / dispatch
 
 ```
 /implement
 ```
 
-Creates a worktree, writes code to meet each acceptance criterion, runs tests, and commits. Each issue is one implementation session. If a test fails unexpectedly, run `/systematic-debugging` to find the root cause before fixing.
+Or for test-first discipline: `/tdd`. Or for parallel execution: `/dispatch`.
+
+**`/implement`** — Sequential execution. Creates a worktree, confirms scope, works through tasks continuously, runs tests after each task, cross-checks ACs, self-reviews, and commits. Stops and asks when blocked or after 3 retry failures.
+
+**`/tdd`** — Test-driven development. RED-GREEN-REFACTOR cycles with vertical slices (one test → one implementation → repeat). Tests verify behavior through public interfaces, not implementation details. For complex features where you want the safety net of a test suite.
+
+**`/dispatch`** — Parallel execution. Scans `write-todo` issues, identifies independent tasks (different files, no shared state), dispatches subagents running `implement` concurrently, collects results, checks for conflicts, and runs the full test suite. For 2+ independent issues where speed matters.
 
 ### 7. Review — code-review
 
@@ -142,7 +153,9 @@ At the end of a session, run `session-save` to create a handoff document. At the
 ### Coding
 | Skill | Description |
 |-------|-------------|
-| [`implement`](skills/implement/SKILL.md) | Execute an issue: worktree, code, tests, commit. |
+| [`implement`](skills/implement/SKILL.md) | Execute an issue: confirm, worktree, code, tests, AC cross-check, self-review, commit. |
+| [`tdd`](skills/tdd/SKILL.md) | Test-driven development: RED-GREEN-REFACTOR with vertical slices. |
+| [`dispatch`](skills/dispatch/SKILL.md) | Parallel execution: dispatch independent issues to subagents. |
 | [`systematic-debugging`](skills/systematic-debugging/SKILL.md) | Diagnose and fix bugs — root cause before fix. |
 
 ### Architecture
@@ -169,25 +182,25 @@ At the end of a session, run `session-save` to create a handoff document. At the
 
 When you know one framework, here is how the skills map:
 
-| Phase | atalariq/skills | mattpocock/skills | Superpowers | OpenSpec |
-|-------|----------------|-------------------|-------------|----------|
-| Ideation | `grill-idea` | `grill-me` | `brainstorming` | `propose` |
-| Domain validation | `grill-plan` | `grill-with-docs` | (none) | (none) |
-| Spec | `write-prd` | `to-prd` | `writing-plans` | proposal + specs |
-| Task breakdown | `write-todo` | `to-issues` | (part of writing-plans) | `tasks.md` |
-| Implementation | `implement` | `tdd` | `test-driven-development` + `using-git-worktrees` | `apply` |
-| Code review | `code-review` | — | `requesting-code-review` | — |
-| Debugging | `systematic-debugging` | `diagnose` | `systematic-debugging` | — |
-| Worktree | `worktree` | — | `using-git-worktrees` | — |
-| Meta / orientation | `setup-workflow` | `setup-matt-pocock-skills` | `using-superpowers` | — |
-| Skill authoring | `manage-skills` | `write-a-skill` | `writing-skills` | — |
-| Session save | `session-save` | `handoff` | — | `archive` |
-| Session load | `session-load` | — | — | — |
-| Post-merge sync | `context-sync` | — | — | — |
-| Architecture | `improve-codebase` | `improve-codebase-architecture` | — | — |
-| ADR | `adr` | — | — | — |
-
-
+| Phase                       | atalariq/skills        | mattpocock/skills               | Superpowers                                       | OpenSpec         |
+|-----------------------------|------------------------|---------------------------------|---------------------------------------------------|------------------|
+| Ideation                    | `grill-idea`           | `grill-me`                      | `brainstorming`                                   | `propose`        |
+| Domain validation           | `grill-plan`           | `grill-with-docs`               | (none)                                            | (none)           |
+| Spec                        | `write-prd`            | `to-prd`                        | `writing-plans`                                   | proposal + specs |
+| Task breakdown              | `write-todo`           | `to-issues`                     | (part of writing-plans)                           | `tasks.md`       |
+| Implementation              | `implement`            | `tdd`                           | `test-driven-development` + `using-git-worktrees` | `apply`          |
+| Implementation (Test-first) | `tdd`                  | `tdd`                           | `test-driven-development` + `using-git-worktrees` | `apply`          |
+| Parallel exec               | `dispatch`             | -                               | `subagent-driven-development`                     | -                |
+| Code review                 | `code-review`          | -                               | `requesting-code-review`                          | -                |
+| Debugging                   | `systematic-debugging` | `diagnose`                      | `systematic-debugging`                            | -                |
+| Worktree                    | `worktree`             | -                               | `using-git-worktrees`                             | -                |
+| Meta / orientation          | `setup-workflow`       | `setup-matt-pocock-skills`      | `using-superpowers`                               | -                |
+| Skill authoring             | `manage-skills`        | `write-a-skill`                 | `writing-skills`                                  | -                |
+| Session save                | `session-save`         | `handoff`                       | -                                                 | `archive`        |
+| Session load                | `session-load`         | -                               | -                                                 | -                |
+| Post-merge sync             | `context-sync`         | -                               | -                                                 | -                |
+| Architecture                | `improve-codebase`     | `improve-codebase-architecture` | -                                                 | -                |
+| ADR                         | `adr`                  | -                               | -                                                 | -                |
 
 Several skills adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT License):
 
@@ -198,11 +211,13 @@ Several skills adapted from [mattpocock/skills](https://github.com/mattpocock/sk
 | `grill-plan` | adapted (added domain-term-only rule) |
 | `write-prd` | adapted (`/setup-workflow` + auto-run fallback) |
 | `write-todo` | adapted (`/setup-workflow` + auto-run fallback) |
-| `implement` | derived from `test-driven-dev` (adapted from mattpocock, rewritten as general) |
+| `implement` | redesigned: continuous execution, self-review, AC cross-check, retry logic |
+| `tdd` | original (adapted from mattpocock's TDD principles) |
+| `dispatch` | original (parallel subagent dispatch) |
 | `improve-codebase` | adapted (cross-refs fixed, Explore generalized) |
 | `session-save` | direct copy (already generic) |
 | `manage-skills` | expanded from `write-a-skill` (added review + grill modes) |
 
 The pipeline structure and auto-chain convention were inspired by [OpenSpec](https://github.com/Fission-AI/OpenSpec) (spec-driven development) and [Superpowers](https://github.com/obra/superpowers) (7-step agentic methodology).
 
-Original skills: `adr`, `code-review`, `context-sync`, `session-load`, `systematic-debugging`, `worktree`.
+Original skills: `adr`, `code-review`, `context-sync`, `dispatch`, `session-load`, `systematic-debugging`, `tdd`, `worktree`.

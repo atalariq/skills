@@ -14,10 +14,12 @@ Refine atalariq/skills as a lightweight, token-efficient alternative to superpow
 - [x] Skill renames (avoid mattpocock collision)
 - [x] Session save/load, context-sync
 - [x] code-review, worktree, adr skills
-- [x] implement (replaced test-driven-dev)
+- [x] implement (redesigned: continuous exec, self-review, AC cross-check)
 - [x] systematic-debugging
-- [ ] Documentation: superpowers integration notes
-- [ ] Multi-platform audit (Codex, Gemini CLI)
+- [x] tdd (RED-GREEN-REFACTOR, vertical slices, integration tests)
+- [x] dispatch (parallel subagent execution for independent issues)
+- [x] Documentation: README rewritten, multi-platform audit
+- [ ] Multi-agent evaluation (Codex, Gemini CLI subagent capability)
 
 ## Notes
 

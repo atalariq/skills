@@ -13,7 +13,9 @@ When the user asks to create, review, or improve a skill — or says "grill this
 - **Pipeline** — ordered chain of skills from ideation to implementation
 - **grill-idea** — brainstorming/ideation/validation (ad-hoc)
 - **grill-plan** — contextual plan validation with domain model
-- **implement** — execute an issue: worktree → code → test → commit
+- **implement** — execute an issue: confirm → worktree → continuous execution with test-after-each-task → self-review → AC cross-check → commit
+- **tdd** — test-driven development: RED-GREEN-REFACTOR cycle with vertical slices, integration-style tests through public APIs
+- **dispatch** — parallel subagent execution: scan independent issues from write-todo, dispatch implement subagents concurrently, collect and integrate
 - **systematic-debugging** — root cause before fix
 - **Auto-chain** — convention where one skill loads the next automatically
 - **session-save** — compact session into handoff document
