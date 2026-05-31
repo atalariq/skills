@@ -79,7 +79,7 @@ The shell script reads the command, checks against blocked patterns, and exits n
 
 ### 4. Fallback: Rule-Based (No Hook Support)
 
-If neither hook mechanism is available, inject these rules into the project's agent configuration file (same file chosen by `setup-skills` — `AGENTS.md` or `CLAUDE.md`):
+If neither hook mechanism is available, inject these rules into the project's agent configuration file (same file chosen by `setup-workflow` — `AGENTS.md` or `CLAUDE.md`):
 
 ```markdown
 ## Git Safety Rules

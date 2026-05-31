@@ -32,7 +32,7 @@ This skill is _informed_ by the project's domain model. The domain language give
 
 ### 1. Explore
 
-Read the project's domain glossary and any ADRs in the area you're touching first. The domain glossary layout is defined by `setup-skills` — check `docs/agents/domain.md` for the exact paths (typically `CONTEXT.md` at the repo root for single-context repos, or `CONTEXT-MAP.md` for multi-context repos).
+Read the project's domain glossary and any ADRs in the area you're touching first. The domain glossary layout is defined by `setup-workflow` — check `docs/agents/domain.md` for the exact paths (typically `CONTEXT.md` at the repo root for single-context repos, or `CONTEXT-MAP.md` for multi-context repos).
 
 Then walk the codebase to identify friction. Explore organically — don't follow rigid heuristics:
 

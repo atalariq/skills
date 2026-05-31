@@ -7,7 +7,7 @@ description: Break a plan, spec, or PRD into independently-grabbable issues on t
 
 Break a plan into independently-grabbable issues using vertical slices (tracer bullets).
 
-If the `docs/agents/` config from `setup-skills` is missing — no `## Agent skills` block in CLAUDE.md/AGENTS.md, or `docs/agents/issue-tracker.md` doesn't exist — run `/setup-skills` automatically first before continuing. This is idempotent, so it's safe to re-run.
+If the `docs/agents/` config from `setup-workflow` is missing — no `## Agent skills` block in CLAUDE.md/AGENTS.md, or `docs/agents/issue-tracker.md` doesn't exist — run `/setup-workflow` automatically first before continuing. This is idempotent, so it's safe to re-run.
 
 ## Process
 

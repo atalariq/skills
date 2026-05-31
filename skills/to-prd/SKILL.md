@@ -5,7 +5,7 @@ description: Turn the current conversation context into a PRD and publish it to 
 
 This skill takes the current conversation context and codebase understanding and produces a PRD. Do NOT interview the user — just synthesize what you already know.
 
-If the `docs/agents/` config from `setup-skills` is missing — no `## Agent skills` block in CLAUDE.md/AGENTS.md, or `docs/agents/issue-tracker.md` doesn't exist — run `/setup-skills` automatically first before continuing. This is idempotent, so it's safe to re-run.
+If the `docs/agents/` config from `setup-workflow` is missing — no `## Agent skills` block in CLAUDE.md/AGENTS.md, or `docs/agents/issue-tracker.md` doesn't exist — run `/setup-workflow` automatically first before continuing. This is idempotent, so it's safe to re-run.
 
 ## Process
 
