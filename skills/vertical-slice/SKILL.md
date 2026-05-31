@@ -35,3 +35,10 @@ If any issue fails the checklist:
 Run this automatically after drafting issues with `to-issues`, BEFORE publishing them to the issue tracker. This is an enforcement gate, not an optional review.
 
 Do not ask the user "should I run vertical-slice?" — just run it. If issues pass, proceed to publish. If they fail, fix them and re-verify.
+
+## Auto-Chain
+
+After verification:
+
+- **All issues pass** → Say "All issues verified. Breaking into tracker issues now." Load [`to-issues`](../to-issues/SKILL.md) and follow its process.
+- **Any issue fails** → Fix it and re-verify. Do NOT proceed to `to-issues` until all pass.

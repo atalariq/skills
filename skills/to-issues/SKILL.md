@@ -81,3 +81,11 @@ Or "None - can start immediately" if no blockers.
 </issue-template>
 
 Do NOT close or modify any parent issue.
+
+## Auto-Chain
+
+After all issues are published to the tracker:
+
+1. Present the final breakdown summary to the user (titles, types, blockers).
+2. Say: "Issues are created. You can start implementing with `/tdd`. Each issue is designed for a RED-GREEN-REFACTOR cycle."
+3. Do NOT auto-load `tdd` — the user decides when to start implementing.

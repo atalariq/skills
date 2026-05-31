@@ -69,3 +69,10 @@ Example output:
 > 3. **Auth**: `GET /users/:id/email` exposes PII without auth check — requires `user:read` scope
 >
 > Proceed to `to-issues` after these are resolved.
+
+## Auto-Chain
+
+After finishing the review:
+
+- **All checks pass** → Say "API design looks good. Let me verify these are true vertical slices." Load [`vertical-slice`](../vertical-slice/SKILL.md) and follow its process.
+- **Any check fails** → Do NOT auto-chain. Flag each failure to the user. Wait for them to resolve, then ask: "Ready to proceed to vertical slice verification?" On yes, load `vertical-slice`.

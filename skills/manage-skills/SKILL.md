@@ -153,7 +153,7 @@ Top recommendation: Update description to mention Go appendix so Go users know i
 
 ## Mode 3: Grill the Skill Design
 
-Run when the user wants to improve a skill through questioning. Based on the `grill-me` pattern but focused specifically on skill design decisions.
+Run when the user wants to improve a skill or the overall skill collection through questioning. Based on the `grill-me` pattern but focused on skill design and structural improvements.
 
 ### Process
 
@@ -181,3 +181,11 @@ Ask one question at a time. Walk the design tree — resolve each decision befor
 - Are all relative paths correct?
 
 End the grill session by asking: "What's the one thing you'd change about this skill after this conversation?"
+
+### Post-Grill Execution
+
+After the grill session, if the user confirms any changes, execute them immediately — don't propose to "do it later" or ask for separate permission to proceed. The user's pattern is: grill one proposal at a time, implement right away, then move to the next.
+
+For single-skill changes: apply the patch directly via `skill_manage(action='patch')`.
+
+For structural proposals (involving multiple skills or pipeline changes): handle one proposal at a time, execute it fully (update files, commit), then present the next proposal.

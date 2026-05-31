@@ -74,3 +74,11 @@ A description of the things that are out of scope for this PRD.
 Any further notes about the feature.
 
 </prd-template>
+
+## Auto-Chain
+
+After the PRD is published to the issue tracker:
+
+1. Say "Let me verify the API design before creating issues."
+2. Load [`api-design-review`](../api-design-review/SKILL.md) and follow its process.
+3. Do NOT ask "continue?" — the design review is a standard gate, not optional.
