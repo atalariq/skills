@@ -12,7 +12,7 @@ This file is read by ALL agents working on this project:
 ## Workflow Rules
 
 ### Each Session
-1. Start by reading `specs/` (current spec), `adrs/` (recent decisions), `PLAN.md` (progress)
+1. Start by reading `specs/` (current spec), `docs/adr/` (recent decisions), `PLAN.md` (progress)
 2. Before coding: load applicable skills
 3. Use git worktrees: `git worktree add .worktrees/<feature> <base-branch>`
 4. Commit with conventional commits (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`)

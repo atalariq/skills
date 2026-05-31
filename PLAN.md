@@ -21,4 +21,4 @@ Refine atalariq/skills as a lightweight, token-efficient alternative to superpow
 
 ## Notes
 
-See `adrs/` for design decisions. See `specs/` for feature specs.
+See `docs/adr/` for design decisions. See `specs/` for feature specs.

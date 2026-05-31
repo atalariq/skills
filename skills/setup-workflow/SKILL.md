@@ -1,13 +1,13 @@
 ---
 name: setup-workflow
-description: Scaffolds per-repo multi-agent collaboration framework + tool configuration — AGENTS.md, specs/, adrs/, PLAN.md, issue tracker, triage labels, domain docs. Run once per repo before using other planning/execution skills.
+description: Scaffolds per-repo multi-agent collaboration framework + tool configuration — AGENTS.md, specs/, docs/adr/, PLAN.md, issue tracker, triage labels, domain docs. Run once per repo before using other planning/execution skills.
 disable-model-invocation: true
 ---
 
 # Setup Workflow — Multi-Agent Framework + Tool Config
 
 Scaffold everything a repo needs so Hermes, OpenCode, and any other agent can collaborate:
-- **Shared context** — AGENTS.md, CLAUDE.md, specs/, adrs/, PLAN.md, .hermes/
+- **Shared context** — AGENTS.md, CLAUDE.md, specs/, docs/adr/, PLAN.md, .hermes/
 - **Git worktree convention** — isolated feature branches
 - **Tool configuration** — issue tracker, triage labels, domain doc layout
 
@@ -22,7 +22,7 @@ project/
 ├── specs/
 │   ├── README.md          ← spec format guide
 │   └── archive/           ← completed specs
-├── adrs/
+├── docs/adr/
 │   ├── index.md           ← ADR log
 │   └── (numbered ADRs)    ← filled as decisions are made
 ├── PLAN.md                ← active plan + progress tracker
@@ -42,7 +42,7 @@ project/
 This skill is the entry point. After it runs, the pipeline is:
 
 ```
-setup-workflow (done) → grill-plan → write-prd → api-design-review → vertical-slice → write-todo → implement
+setup-workflow (done) → grill-plan → write-prd → write-todo → implement
 ```
 
 ## Process
@@ -55,7 +55,7 @@ Check what already exists. Don't assume anything:
 - `AGENTS.md` — does it exist? Read it.
 - `CLAUDE.md` — does it exist? Read it.
 - `specs/` — does it exist? List contents.
-- `adrs/` — does it exist? List contents.
+- `docs/adr/` — does it exist? List contents.
 - `PLAN.md` — does it exist? Read it.
 - `.hermes/` — does it exist? List contents.
 - `docs/agents/` — does this skill's prior output already exist?
@@ -96,7 +96,7 @@ specs/
 └── archive/           ← completed specs
 ```
 
-**adrs/** — create directory with `index.md`:
+**docs/adr/** — create directory with `index.md`:
 ```markdown
 # Architecture Decision Records
 
@@ -210,7 +210,7 @@ Check these are all in place:
 - [ ] AGENTS.md exists with `## Agent skills` block
 - [ ] CLAUDE.md exists (if project uses OpenCode)
 - [ ] specs/ exists with README.md
-- [ ] adrs/ exists with index.md
+- [ ] docs/adr/ exists with index.md
 - [ ] PLAN.md exists
 - [ ] .hermes/context.md exists
 - [ ] docs/agents/issue-tracker.md, triage-labels.md, domain.md exist
