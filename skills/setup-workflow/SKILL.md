@@ -42,7 +42,7 @@ project/
 This skill is the entry point. After it runs, the pipeline is:
 
 ```
-setup-workflow (done) → grill-with-docs → to-prd → api-design-review → vertical-slice → to-issues → tdd
+setup-workflow (done) → grill-plan → to-prd → api-design-review → vertical-slice → to-issues → tdd
 ```
 
 ## Process
@@ -165,7 +165,7 @@ The five canonical roles (default each equals its name; user can override any):
 
 #### Section C — Domain docs layout
 
-> Explainer: Skills like `grill-with-docs`, `tdd`, `improve-codebase-architecture` read `CONTEXT.md` for domain language and `docs/adr/` for past decisions.
+> Explainer: Skills like `grill-plan`, `tdd`, `improve-codebase-architecture` read `CONTEXT.md` for domain language and `docs/adr/` for past decisions.
 
 - **Single-context** — one `CONTEXT.md` + `docs/adr/` at repo root (default)
 - **Multi-context** — `CONTEXT-MAP.md` at root pointing to per-context CONTEXT.md files (monorepo)
@@ -222,7 +222,7 @@ Check these are all in place:
 Tell the user setup is complete. Mention:
 - They can edit `docs/agents/*.md` directly later
 - Re-running this skill is idempotent — safe to re-run if they want to switch issue trackers or restart
-- Next step: start ideation with `grill-with-docs`
+- Next step: start ideation with `grill-plan`
 
 ## Templates
 

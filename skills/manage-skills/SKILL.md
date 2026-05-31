@@ -9,6 +9,16 @@ Three modes — the agent detects which one the user needs from context.
 
 ## Mode 1: Create a New Skill
 
+### Minimalism Check (Before Creating)
+
+**Every new skill should be justified against extending an existing umbrella.** The user's philosophy: "semakin sedikit hal yang exist, semakin mudah untuk di-maintain." Before drafting:
+
+- Does any existing skill already cover this territory? If yes, extend it (add a section, reference file, or mode) instead of creating new.
+- Is this a narrow one-off task that won't be needed again? If yes, skip — just do it ad-hoc.
+- Can these instructions live as a support file (`references/`, `templates/`, `scripts/`) under an existing umbrella? If yes, do that instead.
+
+Only create a new SKILL.md when the capability is genuinely new, independent, and will be reused.
+
 ### Process
 
 1. **Gather requirements** — ask the user:

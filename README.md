@@ -19,18 +19,19 @@ Requires the [`skills` CLI](https://github.com/vercel-labs/skills) (from Vercel)
 These skills form a pipeline from project setup through design, planning, and implementation:
 
 ```text
-setup-workflow  →  grill-with-docs  →  to-prd  →  api-design-review  →  vertical-slice  →  to-issues  →  tdd
-   (framework       (domain model)     (spec)      (endpoint check)     (slice verify)    (breakdown)   (implement)
-    + config)
+setup-workflow  →  [grill-idea]  →  grill-plan  →  to-prd  →  api-design-review  →  vertical-slice  →  to-issues  →  tdd
+   (framework       (ideation,       (plan check)    (spec)      (endpoint check)     (slice verify)    (breakdown)   (implement)
+    + config)        optional)
 ```
 
 1. **[`setup-workflow`](skills/setup-workflow/SKILL.md)** — Scaffold framework + config: AGENTS.md, specs/, adrs/, PLAN.md, issue tracker, triage labels, domain docs. Run first on any new repo.
-2. **[`grill-with-docs`](skills/grill-with-docs/SKILL.md)** — Stress-test your plan against the domain model, sharpen terminology, update `CONTEXT.md` inline as decisions crystallize.
-3. **[`to-prd`](skills/to-prd/SKILL.md)** — Synthesize a PRD from the conversation context and publish it to your issue tracker.
-4. **[`api-design-review`](skills/api-design-review/SKILL.md)** — Verify API design decisions before issues are created (naming, HTTP semantics, auth, pagination, error format).
-5. **[`vertical-slice`](skills/vertical-slice/SKILL.md)** — Enforcement gate: ensure every issue is a true vertical slice before publishing.
-6. **[`to-issues`](skills/to-issues/SKILL.md)** — Break the PRD into independently-grabbable issues using tracer-bullet vertical slices (HITL vs AFK).
-7. **[`tdd`](skills/tdd/SKILL.md)** — Implement each issue with RED-GREEN-REFACTOR. Test behavior, not implementation. TS examples + Go appendix.
+2. **[`grill-idea`](skills/grill-me/SKILL.md)** — Brainstorm, ideate, or validate an idea. Use when you don't know what to build, or want to check if an idea is worth pursuing. (Optional — skip if you already have a concrete plan.)
+3. **[`grill-plan`](skills/grill-plan/SKILL.md)** — Stress-test your plan against the domain model, sharpen terminology, update CONTEXT.md inline as decisions crystallize.
+4. **[`to-prd`](skills/to-prd/SKILL.md)** — Synthesize a PRD from the conversation context and publish it to your issue tracker.
+5. **[`api-design-review`](skills/api-design-review/SKILL.md)** — Verify API design decisions before issues are created (naming, HTTP semantics, auth, pagination, error format).
+6. **[`vertical-slice`](skills/vertical-slice/SKILL.md)** — Enforcement gate: ensure every issue is a true vertical slice before publishing.
+7. **[`to-issues`](skills/to-issues/SKILL.md)** — Break the PRD into independently-grabbable issues using tracer-bullet vertical slices (HITL vs AFK).
+8. **[`tdd`](skills/tdd/SKILL.md)** — Implement each issue with RED-GREEN-REFACTOR. Test behavior, not implementation. TS examples + Go appendix.
 
 
 
@@ -48,11 +49,13 @@ setup-workflow  →  grill-with-docs  →  to-prd  →  api-design-review  →  
                               └──→ Git init + worktree convention
   ─────────────────────────────────────────────────────────────────
                               │
-  PLANNING  ──→ grill-with-docs ──→ Stress-test requirements
-  (Hermes)                │
-                          ├──→ to-prd ──→ PRD (spec artifact)
-                          ├──→ api-design-review ──→ API contract
-                          └──→ to-issues ──→ Vertical slice tasks
+  PLANNING  ──→ grill-idea ──→ Brainstorm / ideate
+  (Hermes)         │
+                    └──→ grill-plan ──→ Stress-test requirements
+                              │
+                              ├──→ to-prd ──→ PRD (spec artifact)
+                              ├──→ api-design-review ──→ API contract
+                              └──→ to-issues ──→ Vertical slice tasks
   ─────────────────────────────────────────────────────────────────
                               │
   EXECUTION ──→ Superpowers ──→ brainstorm → worktree → TDD → implement
@@ -85,20 +88,19 @@ setup-workflow  →  grill-with-docs  →  to-prd  →  api-design-review  →  
 
 ### Agent Mapping
 
-```
+```text
 Hermes (Riqa)                          OpenCode (+ plugins)
 ─────────────                          ─────────────────────
-grill-with-docs                        Superpowers pipeline
-to-prd                                 - brainstorm
-api-design-review                      - worktree
-to-issues                              - TDD
-setup-workflow                         - subagents
-handoff                                - review
-code review (optional)                 - finish branch
-task tracking (taz)                    OMO-Slim (optional)
-                                        - Explorer / Oracle
-                                        - Designer / Fixer
+grill-idea (ideation)                  - brainstorm
+grill-plan (plan validation)           - worktree
+to-prd                                 - TDD
+api-design-review                      - subagents
+to-issues                              - review
+setup-workflow                         - finish branch
+handoff
+code review (optional)
 ```
+
 
 
 ### Phase × Tool Matrix
@@ -121,8 +123,8 @@ task tracking (taz)                    OMO-Slim (optional)
 ### Planning
 | Skill | Description |
 |-------|-------------|
-| [`grill-me`](skills/grill-me/SKILL.md) | Grilling session — interview relentlessly about a plan or design. |
-| [`grill-with-docs`](skills/grill-with-docs/SKILL.md) | Grilling + update CONTEXT.md and ADRs inline as decisions crystallize. |
+| [`grill-idea`](skills/grill-me/SKILL.md) | Brainstorm, ideate, and validate project ideas. Use when user needs to figure out what to build or check if an idea is worth pursuing. |
+| [`grill-plan`](skills/grill-plan/SKILL.md) | Grilling + update CONTEXT.md and ADRs inline as decisions crystallize. |
 | [`to-prd`](skills/to-prd/SKILL.md) | Synthesize PRD from conversation context → publish to issue tracker. |
 | [`to-issues`](skills/to-issues/SKILL.md) | Break PRD into vertical slice issues (tracer bullets). |
 
@@ -179,7 +181,7 @@ It creates `docs/agents/` with configuration files and adds a block to `AGENTS.m
 You have a rough idea: *"Users should be able to generate API keys for programmatic access."*
 
 ```
-/grill-with-docs
+/grill-plan
 
 I want users to be able to create and manage API keys for programmatic access to their data.
 ```
@@ -311,8 +313,8 @@ Several skills adapted from [mattpocock/skills](https://github.com/mattpocock/sk
 | Skill | Source |
 |-------|--------|
 | `setup-workflow` | adapted from `setup-matt-pocock-skills` + `setup-skills` merge |
-| `grill-me` | direct copy (already generic) |
-| `grill-with-docs` | adapted (added domain-term-only rule) |
+| `grill-idea` | evolved from `grill-me` (direct copy, reworked as ideation tool) |
+| `grill-plan` | adapted (added domain-term-only rule) |
 | `to-prd` | adapted (`/setup-workflow` + auto-run fallback) |
 | `to-issues` | adapted (`/setup-workflow` + auto-run fallback) |
 | `tdd` | adapted (Go appendix added) |
