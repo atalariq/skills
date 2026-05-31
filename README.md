@@ -19,13 +19,14 @@ Requires the [`skills` CLI](https://github.com/vercel-labs/skills) (from Vercel)
 These skills form a pipeline from project setup through design, planning, and implementation:
 
 ```
-setup-skills  →  grill-with-docs  →  to-prd  →  api-design-review  →  vertical-slice  →  to-issues  →  tdd
-   (init)        (domain model)    (spec)    (endpoint check)       (slice verify)    (breakdown)   (implement)
+setup-workflow  →  setup-skills  →  grill-with-docs  →  to-prd  →  api-design-review  →  vertical-slice  →  to-issues  →  tdd
+   (framework)      (init)          (domain model)     (spec)      (endpoint check)     (slice verify)    (breakdown)   (implement)
 ```
 
-1. **[`setup-skills`](skills/setup/SKILL.md)** — Initialize project structure: issue tracker, triage labels, domain doc layout. Run once per repo.
-2. **[`grill-with-docs`](skills/grill-with-docs/SKILL.md)** — Stress-test your plan against the domain model, sharpen terminology, update `CONTEXT.md` inline as decisions crystallize.
-3. **[`to-prd`](skills/to-prd/SKILL.md)** — Synthesize a PRD from the conversation context and publish it to your issue tracker.
+1. **[`setup-workflow`](skills/setup-workflow/SKILL.md)** — Scaffold multi-agent collaboration framework: AGENTS.md, specs/, adrs/, PLAN.md, .hermes/context.md. Run first on any new repo.
+2. **[`setup-skills`](skills/setup/SKILL.md)** — Initialize project structure: issue tracker, triage labels, domain doc layout. Run once per repo.
+3. **[`grill-with-docs`](skills/grill-with-docs/SKILL.md)** — Stress-test your plan against the domain model, sharpen terminology, update `CONTEXT.md` inline as decisions crystallize.
+4. **[`to-prd`](skills/to-prd/SKILL.md)** — Synthesize a PRD from the conversation context and publish it to your issue tracker.
 4. **[`api-design-review`](skills/api-design-review/SKILL.md)** — Verify API design decisions before issues are created (naming, HTTP semantics, auth, pagination, error format).
 5. **[`vertical-slice`](skills/vertical-slice/SKILL.md)** — Enforcement gate: ensure every issue is a true vertical slice before publishing.
 6. **[`to-issues`](skills/to-issues/SKILL.md)** — Break the PRD into independently-grabbable issues using tracer-bullet vertical slices (HITL vs AFK).
@@ -36,7 +37,8 @@ setup-skills  →  grill-with-docs  →  to-prd  →  api-design-review  →  ve
 ### Setup
 | Skill | Description |
 |-------|-------------|
-| [`setup-skills`](skills/setup/SKILL.md) | Scaffold per-repo config: issue tracker, triage labels, domain docs. Run first. |
+| [`setup-workflow`](skills/setup-workflow/SKILL.md) | Scaffold multi-agent framework: AGENTS.md, specs, adrs, PLAN.md. Run first. |
+| [`setup-skills`](skills/setup/SKILL.md) | Scaffold per-repo config: issue tracker, triage labels, domain docs. Run second. |
 
 ### Planning
 | Skill | Description |
