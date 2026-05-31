@@ -62,9 +62,7 @@ A reference to the parent issue on the issue tracker (if the source was an exist
 
 ## What to build
 
-A concise description of this vertical slice. Describe the end-to-end behavior, not layer-by-layer implementation.
-
-Avoid specific file paths or code snippets — they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it here and note briefly that it came from a prototype. Trim to the decision-rich parts — not a working demo, just the important bits.
+A concise description of this vertical slice. Describe end-to-end behavior, not layer-by-layer implementation. Avoid specific file paths — they go stale fast.
 
 ## Acceptance criteria
 
@@ -87,5 +85,5 @@ Do NOT close or modify any parent issue.
 After all issues are published to the tracker:
 
 1. Present the final breakdown summary to the user (titles, types, blockers).
-2. Say: "Issues are created. You can start implementing with `/test-driven-dev`. Each issue is designed for a RED-GREEN-REFACTOR cycle."
-3. Do NOT auto-load `test-driven-dev` — the user decides when to start implementing.
+2. Say: "Issues are created. You can start implementing with `/implement`. Each issue is designed for a single implementation session."
+3. Do NOT auto-load `implement` — the user decides when to start.

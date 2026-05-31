@@ -7,7 +7,11 @@ description: Create new agent skills, review existing ones for quality, and run 
 
 Three modes — the agent detects which one the user needs from context.
 
-## Mode 1: Create a New Skill
+### Multi-Agent Platform Awareness
+
+The user runs **OpenCode**, **Codex CLI**, and **Gemini CLI** as coding agents. When creating or reviewing skills, ensure they don't assume OpenCode-only features. See [references/multi-agent-platforms.md](references/multi-agent-platforms.md) for platform-specific notes.
+
+### Mode 1: Create a New Skill
 
 ### Minimalism Check (Before Creating)
 

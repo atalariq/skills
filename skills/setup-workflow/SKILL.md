@@ -42,7 +42,7 @@ project/
 This skill is the entry point. After it runs, the pipeline is:
 
 ```
-setup-workflow (done) → grill-plan → write-prd → api-design-review → vertical-slice → write-todo → test-driven-dev
+setup-workflow (done) → grill-plan → write-prd → api-design-review → vertical-slice → write-todo → implement
 ```
 
 ## Process
@@ -165,7 +165,7 @@ The five canonical roles (default each equals its name; user can override any):
 
 #### Section C — Domain docs layout
 
-> Explainer: Skills like `grill-plan`, `test-driven-dev`, `improve-codebase` read `CONTEXT.md` for domain language and `docs/adr/` for past decisions.
+> Explainer: Skills like `grill-plan`, `implement`, `improve-codebase` read `CONTEXT.md` for domain language and `docs/adr/` for past decisions.
 
 - **Single-context** — one `CONTEXT.md` + `docs/adr/` at repo root (default)
 - **Multi-context** — `CONTEXT-MAP.md` at root pointing to per-context CONTEXT.md files (monorepo)

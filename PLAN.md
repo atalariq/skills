@@ -4,15 +4,20 @@
 
 ## Current goal
 
-Reshape grill- skills: split into `grill-idea` (ideation/brainstorm) and `grill-plan` (contextual plan validation).
+Refine atalariq/skills as a lightweight, token-efficient alternative to superpowers.
 
 ## Progress
 
 - [x] Setup-workflow merge (Proposal A)
 - [x] Auto-chain convention (Proposal B)
-- [ ] Grill skills reshape (Proposal C)
-- [ ] Gap bridge between ideation and grilling
-- [ ] Remaining proposals
+- [x] Grill skills reshape (grill-idea + grill-plan)
+- [x] Skill renames (avoid mattpocock collision)
+- [x] Session save/load, context-sync
+- [x] code-review, worktree, adr skills
+- [x] implement (replaced test-driven-dev)
+- [x] systematic-debugging
+- [ ] Documentation: superpowers integration notes
+- [ ] Multi-platform audit (Codex, Gemini CLI)
 
 ## Notes
 

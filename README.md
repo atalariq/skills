@@ -2,7 +2,7 @@
 
 [![skills.sh](https://skills.sh/b/atalariq/skills)](https://skills.sh/atalariq/skills)
 
-A personal collection of agent skills for **OpenCode** and **Hermes Agents** — designed for Software Engineering, Backend Development, and DevOps/SRE workflows. Focus stack: **Go** and **TypeScript (Bun)**.
+A personal collection of agent skills for **OpenCode**, **Codex**, **Gemini CLI**, and **Hermes Agents** — designed as a lightweight alternative to full workflow frameworks. Complements [Superpowers](https://github.com/obra/superpowers) (use their skills for detailed TDD, plan writing, and subagent-driven development; use ours for session management, context sync, and pipeline orchestration). Focus stack: **Go** and **TypeScript (Bun)**.
 
 Built on the [Agent Skills](https://agentskills.io/) open standard. Several skills adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT).
 
@@ -19,8 +19,8 @@ Requires the [`skills` CLI](https://github.com/vercel-labs/skills) (from Vercel)
 These skills form a pipeline from project setup through design, planning, and implementation:
 
 ```text
-setup-workflow  →  [grill-idea]  →  grill-plan  →  write-prd  →  api-design-review  →  vertical-slice  →  write-todo  →  test-driven-dev
-   (framework       (ideation,       (plan check)    (spec)      (endpoint check)     (slice verify)    (breakdown)   (implement)
+setup-workflow  →  [grill-idea]  →  grill-plan  →  write-prd  →  api-design-review  →  vertical-slice  →  write-todo  →  implement
+   (framework       (ideation,       (plan check)    (spec)      (endpoint check)     (slice verify)    (breakdown)   (code)
     + config)        optional)
 ```
 
@@ -31,7 +31,7 @@ setup-workflow  →  [grill-idea]  →  grill-plan  →  write-prd  →  api-des
 5. **[`api-design-review`](skills/api-design-review/SKILL.md)** — Verify API design decisions before issues are created (naming, HTTP semantics, auth, pagination, error format).
 6. **[`vertical-slice`](skills/vertical-slice/SKILL.md)** — Enforcement gate: ensure every issue is a true vertical slice before publishing.
 7. **[`write-todo`](skills/write-todo/SKILL.md)** — Break the PRD into independently-grabbable issues using tracer-bullet vertical slices (HITL vs AFK).
-8. **[`test-driven-dev`](skills/test-driven-dev/SKILL.md)** — Implement each issue with RED-GREEN-REFACTOR. Test behavior, not implementation. TS examples + Go appendix.
+8. **[`implement`](skills/implement/SKILL.md)** — Execute an issue: set up worktree, write code, run tests, commit.
 
 
 
@@ -131,7 +131,8 @@ code review (optional)
 ### Coding
 | Skill | Description |
 |-------|-------------|
-| [`test-driven-dev`](skills/test-driven-dev/SKILL.md) | RED-GREEN-REFACTOR loop. TS examples + Go appendix. |
+| [`implement`](skills/implement/SKILL.md) | Execute an issue: set up worktree, write code, run tests, commit. |
+| [`systematic-debugging`](skills/systematic-debugging/SKILL.md) | Diagnose and fix bugs systematically — root cause before fix. |
 | [`vertical-slice`](skills/vertical-slice/SKILL.md) | Pre-publish checklist: verify every issue is a true vertical slice. |
 
 ### Architecture
@@ -247,10 +248,10 @@ The agent drafts vertical slices and quizzes you:
 
 Before publishing, the agent silently runs `vertical-slice` to verify each issue is independently deployable. Issues that pass get published in dependency order.
 
-### 6. Implement with TDD
+### 6. Implement
 
 ```
-/test-driven-dev
+/implement
 ```
 
 For issue #1 ("POST /api-keys — create with scope and expiry"):
@@ -322,7 +323,7 @@ Several skills adapted from [mattpocock/skills](https://github.com/mattpocock/sk
 | `grill-plan` | adapted (added domain-term-only rule) |
 | `write-prd` | adapted (`/setup-workflow` + auto-run fallback) |
 | `write-todo` | adapted (`/setup-workflow` + auto-run fallback) |
-| `test-driven-dev` | adapted (Go appendix added) |
+| `implement` | derived from `test-driven-dev` (adapted from mattpocock, rewritten as general) |
 | `improve-codebase` | adapted (cross-refs fixed, Explore generalized) |
 | `session-save` | direct copy (already generic) |
 | `manage-skills` | expanded from `write-a-skill` (added review + grill modes) |

@@ -57,28 +57,11 @@ Let the user pick one, then explore deeper.
 
 ### 4. Wrap up
 
-Summarize the outcome:
+Summarize: idea name, status (validated/exploring/skip), and suggested next step. Ask if they want it saved as a note.
 
-```
-## Concept Note
+**Next steps:**
+- Idea + existing project → suggest `/grill-plan`
+- Idea + new project → suggest `create repo → /setup-workflow → /grill-plan`
+- Non-technical / learning → "Here's your summary. Happy to explore more anytime."
 
-**Idea:** [name]
-**Status:** [validated / needs more research / just exploring]
-**Next step:** [grill-plan / setup-workflow / research more / done]
-**Notes:**
-- Key insight
-- Open questions
-```
-
-Save this to a file? Ask the user: "Want me to save this as a concept note?" If yes, save to `.hermes/ideas/<slug>.md`.
-
-**Next action suggestions:**
-
-| Scenario | Suggestion |
-|----------|-----------|
-| Validated idea + existing project | "Want to run `/grill-plan` against your project to stress-test this?" |
-| Validated idea + new project | "Want to create a new repo and run `/setup-workflow` first?" |
-| Non-technical / learning idea | "Here's your summary. Happy to explore more anytime." |
-| Needs more research | "I can dig deeper into [specific area]. Just ask." |
-
-Do NOT auto-chain to any skill. Wait for the user to decide.
+Do NOT auto-chain. Wait for the user to decide.
