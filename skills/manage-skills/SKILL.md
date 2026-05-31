@@ -7,15 +7,11 @@ description: Create new agent skills, review existing ones for quality, and run 
 
 Three modes — the agent detects which one the user needs from context.
 
-### Multi-Agent Platform Awareness
-
-The user runs **OpenCode**, **Codex CLI**, and **Gemini CLI** as coding agents. When creating or reviewing skills, ensure they don't assume OpenCode-only features. See [references/multi-agent-platforms.md](references/multi-agent-platforms.md) for platform-specific notes.
-
 ### Mode 1: Create a New Skill
 
 ### Cross-Platform Check (Before Creating)
 
-Before designing, read [references/multi-agent-platforms.md](references/multi-agent-platforms.md). The user runs OpenCode, Codex CLI, and Gemini CLI — skills must work on all three without assuming OpenCode-only features.
+Read [references/multi-agent-platforms.md](references/multi-agent-platforms.md) — it covers OpenCode, Codex CLI, Gemini CLI, Claude Code, and Pi. The user runs OpenCode, Codex CLI, Gemini CLI, Claude Code, and Pi — skills must work across all platforms without assuming one platform's features.
 
 ### Minimalism Check (Before Creating)
 
@@ -24,6 +20,7 @@ Before designing, read [references/multi-agent-platforms.md](references/multi-ag
 - Does any existing skill already cover this territory? If yes, extend it (add a section, reference file, or mode) instead of creating new.
 - Is this a narrow one-off task that won't be needed again? If yes, skip — just do it ad-hoc.
 - Can these instructions live as a support file (`references/`, `templates/`, `scripts/`) under an existing umbrella? If yes, do that instead.
+- Does the proposed name describe a **class of capability** (e.g. `code-review`, `worktree`) rather than a specific task (`audit-auth-tokens`) or ephemeral artifact (`fix-may15-bug`)? Names must be descriptive and self-explanatory — someone browsing the skills list should know what it does from the name alone.
 
 Only create a new SKILL.md when the capability is genuinely new, independent, and will be reused.
 
@@ -152,6 +149,7 @@ Run when the user says "review skill X" or "check my skill." Do NOT modify the s
 - [ ] Edge cases or error conditions are addressed
 - [ ] No platform-specific assumptions unless intentional
 - [ ] References to external files use correct relative paths
+- [ ] **Tone is descriptive and objective — no glorification, hype, or promotional language** ("lightweight", "battle-tested", "most powerful" — if you catch yourself writing marketing copy, rewrite it as a statement of fact)
 
 3. **Report** — present findings as a list. Mark each item as ✅ pass or ⚠️ needs attention. End with a **Top recommendation**: the one highest-impact fix.
 

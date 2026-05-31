@@ -77,6 +77,6 @@ Any further notes about the feature.
 
 After the PRD is published to the issue tracker:
 
-1. Say "Let me verify the API design before creating issues."
-2. Load [`api-design-review`](../api-design-review/SKILL.md) and follow its process.
-3. Do NOT ask "continue?" — the design review is a standard gate, not optional.
+1. Say "Let me break this into implementation issues."
+2. Load [`write-todo`](../write-todo/SKILL.md) and follow its process.
+3. Do NOT ask "continue?" — the task breakdown is the next standard step.
