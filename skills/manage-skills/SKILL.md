@@ -155,6 +155,24 @@ Top recommendation: Update description to mention Go appendix so Go users know i
 
 Run when the user wants to improve a skill or the overall skill collection through questioning. Based on the `grill-me` pattern but focused on skill design and structural improvements.
 
+### Mandatory: Proposal Flow
+
+**Every proposal follows this sequence. Do NOT skip steps.**
+
+```
+User signals interest → PRESENT proposal → GRILL design → GET confirmation → EXECUTE
+                                                                                ↻ next proposal
+```
+
+1. **Present** — lay out what, why, trade-offs. Be complete but concise.
+2. **Grill** — walk the design tree one decision at a time. Ask questions, discuss trade-offs. Do NOT implement anything yet.
+3. **Get confirmation** — wait for explicit approval. Signal words: "eksekusi", "go ahead", "lakukan", "realisasikan", "implement this". Until you hear one, stay in discussion mode.
+4. **Execute** — only now implement the approved proposal.
+
+**⚠️ Critical pitfall: "lanjut proposal X" or "next proposal" means present the next proposal for discussion, NOT skip straight to execution.** The user said "lanjut proposal B" → you present and grill B, not implement A's remaining work and then auto-execute B. Only execute when you hear explicit confirmation.
+
+**⚠️ Critical pitfall: never auto-execute without grilling first.** Even if the proposal seems obvious to you. The user explicitly flagged this: "tolong jangan begitu — kecuali kalo aku minta full autonomous." If the user wants full autonomy, they'll say so. Otherwise, every proposal gets a grill session.
+
 ### Process
 
 Ask one question at a time. Walk the design tree — resolve each decision before moving to the next.
@@ -185,6 +203,14 @@ End the grill session by asking: "What's the one thing you'd change about this s
 ### Post-Grill Execution
 
 After the grill session, if the user confirms any changes, execute them immediately — don't propose to "do it later" or ask for separate permission to proceed. The user's pattern is: grill one proposal at a time, implement right away, then move to the next.
+
+**⚠️ Critical pitfall: "lanjut proposal X" / "next proposal" means START A GRILL, not execute.** The user saying "lanjut proposal B" or "next proposal" is a signal to present and discuss the NEXT proposal — not a signal to skip straight to implementation. The execution trigger is explicit language like "eksekusi", "go ahead", "lakukan", "implement this", "realisasikan". Until you hear that, stay in discussion mode.
+
+Correct flow:
+1. User signals interest in a proposal → present the proposal with analysis
+2. User asks questions, you discuss design decisions together
+3. User explicitly approves execution ("eksekusi", "go ahead") → execute
+4. After execution completes, ask: "Next proposal?" → go back to step 1
 
 For single-skill changes: apply the patch directly via `skill_manage(action='patch')`.
 
