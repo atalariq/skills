@@ -38,7 +38,7 @@ setup-workflow  →  [grill-idea]  →  grill-plan  →  write-prd  →  write-t
 ```
 
 1. **[`setup-workflow`](skills/setup-workflow/SKILL.md)** — Scaffold framework + config: AGENTS.md, specs/, docs/adr/, PLAN.md, issue tracker, triage labels, domain docs. Run first on any new repo.
-2. **[`grill-idea`](skills/grill-me/SKILL.md)** — Brainstorm, ideate, or validate an idea. (Optional — skip if you already have a concrete plan.)
+2. **[`grill-idea`](skills/grill-idea/SKILL.md)** — Brainstorm, ideate, or validate an idea. (Optional — skip if you already have a concrete plan.)
 3. **[`grill-plan`](skills/grill-plan/SKILL.md)** — Stress-test your plan against the domain model. Sharpens terminology, updates CONTEXT.md and ADRs.
 4. **[`write-prd`](skills/write-prd/SKILL.md)** — Synthesize a PRD from the conversation and publish it to your issue tracker.
 5. **[`write-todo`](skills/write-todo/SKILL.md)** — Break the PRD into independently-grabbable issues with dependency ordering. Each issue is a vertical slice (end-to-end through all layers).
@@ -134,7 +134,7 @@ At the end of a session, run `session-save` to create a handoff document. At the
 ### Planning
 | Skill | Description |
 |-------|-------------|
-| [`grill-idea`](skills/grill-me/SKILL.md) | Brainstorm, ideate, and validate project ideas. |
+| [`grill-idea`](skills/grill-idea/SKILL.md) | Brainstorm, ideate, and validate project ideas. |
 | [`grill-plan`](skills/grill-plan/SKILL.md) | Stress-test a plan against CONTEXT.md and ADRs. |
 | [`write-prd`](skills/write-prd/SKILL.md) | Synthesize PRD from conversation → publish to issue tracker. |
 | [`write-todo`](skills/write-todo/SKILL.md) | Break PRD into vertical slice issues with dependency order. |

@@ -189,6 +189,8 @@ User signals interest → PRESENT proposal → GRILL design → GET confirmation
 
 **⚠️ Critical pitfall: never auto-execute without grilling first.** Even if the proposal seems obvious to you. The user explicitly flagged this: "tolong jangan begitu — kecuali kalo aku minta full autonomous." If the user wants full autonomy, they'll say so. Otherwise, every proposal gets a grill session.
 
+**⚠️ Critical pitfall: handle proposals ONE AT A TIME, fully.** "Lanjut proposal C" means present C for discussion, not execute what remains of A and B and then auto-execute C. Complete each proposal entirely (present → grill → confirm → execute → commit) before moving to the next. The user said: "fokus satu-satu ya, biar hasilnya lebih matang."
+
 ### Process
 
 Ask one question at a time. Walk the design tree — resolve each decision before moving to the next.
