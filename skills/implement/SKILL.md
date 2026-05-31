@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Execute an issue or task — write code to satisfy acceptance criteria, run tests, commit. Use when you have a validated issue from write-todo and are ready to implement.
+description: Execute a validated issue or plan — write code against acceptance criteria, run tests continuously, cross-check ACs, self-review, and commit. Use when you have an issue from write-todo or a plan from write-prd and are ready to implement. Triggered by /implement.
 ---
 
 # Implement — Execute an Issue
@@ -9,22 +9,38 @@ Take a validated issue from the pipeline and implement it.
 
 ## Process
 
-### 1. Read the issue
+### 0. Confirm
 
-Fetch the issue body, acceptance criteria, and any related spec. Confirm with the user: "Implementing issue #[N] — correct?"
+Read the issue body, acceptance criteria, and any related spec. Present a summary to the user and wait for confirmation before proceeding.
 
-### 2. Set up worktree
+### 1. Set up workspace
 
+Use the `worktree` skill to create an isolated branch:
 ```bash
 git worktree add ../<project>-<feature> -b feat/<feature>
 cd ../<project>-<feature>
 ```
 
-### 3. Implement
+### 2. Execute tasks
 
-Follow the issue's acceptance criteria. Write code that satisfies each criterion. Run existing tests to confirm nothing breaks.
+Work through each task continuously:
 
-**Keep it minimal:** implement the criteria, nothing more. No speculative features.
+- Implement one task at a time — follow the acceptance criteria, write minimal code
+- Run the project's test suite after each task (e.g., `go test`, `vitest`, `pytest`)
+- Fix any failures before continuing
+- Mark tasks complete with `[x]` as you go
+
+**Keep it minimal.** Implement the criteria, nothing more. No speculative features.
+
+**Follow conventions.** Read neighboring files, check package manifests, reuse existing utilities. Do not introduce new dependencies without checking first.
+
+### 3. Self-review
+
+After all tasks are done, run a quick self-review (see [verification.md](references/verification.md)):
+
+- Cross-check each acceptance criterion against the implemented code
+- Scan for speculative code outside the issue scope
+- Verify commit messages follow conventional commit format
 
 ### 4. Commit
 
@@ -33,8 +49,23 @@ git add -A
 git commit -m "feat: <summary of what was implemented>"
 ```
 
-### 5. Next steps
+## When to Stop
 
-- **Local tests pass?** → Suggest `code-review` next.
-- **Tests fail?** → Fix until they pass.
-- **Architecture question emerged?** → Suggest `adr` to record the decision.
+Stop execution and ask the user when:
+- A test failure persists after 3 fix attempts
+- You need clarification (ambiguous AC, missing context, conflicting requirements)
+- A dependency is missing or cannot be resolved
+
+See [error-handling.md](references/error-handling.md) for the full retry and escalation strategy.
+
+## Next Steps
+
+After committing, suggest the next step:
+- **`code-review`** — formal review of the implementation
+- **`adr`** — if an architectural decision was made during implementation
+- **`context-sync`** — if new domain terms or conventions emerged
+
+## Tips
+
+- The `tdd` skill is available for stricter test-first discipline — load it if the project uses a test framework and you want red-green-refactor cycles
+- Convention rules live in the project's `CONTEXT.md`, not in this skill — read it when working in an unfamiliar codebase

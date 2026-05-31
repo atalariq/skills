@@ -132,6 +132,7 @@ Run when the user says "review skill X" or "check my skill." Do NOT modify the s
 - [ ] Has `description` in YAML frontmatter with triggers ("Use when...")
 - [ ] Description is under 1024 characters
 - [ ] Description is in third person
+- [ ] Compliant with agentskills.io spec (see [references/agentskills-compliance.md](references/agentskills-compliance.md))
 
 #### Structure
 - [ ] SKILL.md is under 100 lines (split to bundled files if not)
