@@ -234,6 +234,6 @@ When the proposal involves renaming, merging, or restructuring skills:
 2. **Preserve git history** — use `git mv` for directory renames, not `mv` + separate delete.
 3. **Update content + paths** — name references change one way (old name → new name), path references change another (`../old-dir/file.md` → `../new-dir/file.md`). Handle separately.
 4. **Update README** — pipeline diagram, numbered steps, skill table, credits, walkthrough, architecture diagrams. These all drift independently.
-5. **Cross-reference cascade** — any skill that mentions the old name by path or content must be updated. Common files: `improve-codebase`, `setup-workflow`, `docs/agents/domain.md`, `.hermes/context.md`.
+5. **Cross-reference cascade** — any skill that mentions the old name by path or content must be updated. Common files: `improve-codebase`, `setup-workflow`, `docs/agents/domain.md`, `CONTEXT.md`.
 6. **Commit per proposal** — one atomic commit per structural change so the diff tells a clear story.
 7. **Verify** — re-check all files for any remaining old-name references. Zero hits = done.

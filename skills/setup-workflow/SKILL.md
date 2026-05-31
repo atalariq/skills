@@ -212,7 +212,7 @@ Check these are all in place:
 - [ ] specs/ exists with README.md
 - [ ] docs/adr/ exists with index.md
 - [ ] PLAN.md exists
-- [ ] .hermes/context.md exists
+- [ ] CONTEXT.md exists (project root)
 - [ ] docs/agents/issue-tracker.md, triage-labels.md, domain.md exist
 - [ ] .gitignore has .worktrees/ + .hermes/session-notes/
 - [ ] Git is initialized with at least one commit
