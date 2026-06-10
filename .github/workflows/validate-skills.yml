@@ -1,0 +1,59 @@
+name: Validate Skills
+
+on: [push, pull_request]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Validate frontmatter
+        run: |
+          for f in $(find skills/ -name 'SKILL.md' -not -path '*/_archived/*'); do
+            head -1 "$f" | grep -q '^---$' || { echo "FAIL: $f missing frontmatter"; exit 1; }
+            grep -q '^name:' "$f" || { echo "FAIL: $f missing name"; exit 1; }
+            grep -q '^description:' "$f" || { echo "FAIL: $f missing description"; exit 1; }
+          done
+          echo "✓ All SKILL.md files have valid frontmatter"
+      
+      - name: Check line counts
+        run: |
+          for f in $(find skills/ -name 'SKILL.md' -not -path '*/_archived/*'); do
+            lines=$(wc -l < "$f")
+            if [ "$lines" -gt 80 ]; then
+              echo "WARN: $f is $lines lines (target: 40-60, max: 80)"
+            fi
+          done
+          echo "✓ Line count check complete"
+      
+      - name: Check for prohibited sections
+        run: |
+          for f in $(find skills/ -name '*.md' -not -path '*/_archived/*'); do
+            if grep -q '^## Pitfalls\|^## Anti-patterns' "$f"; then
+              echo "FAIL: $f has prohibited section"
+              exit 1
+            fi
+          done
+          echo "✓ No prohibited sections found"
+      
+      - name: Validate skills.sh.json references
+        run: |
+          python3 -c "
+          import json, os, sys
+          with open('skills.sh.json') as f:
+              data = json.load(f)
+          for g in data['groupings']:
+              for s in g['skills']:
+                  found = False
+                  for root, dirs, files in os.walk('skills/'):
+                      if '_archived' in root:
+                          continue
+                      if os.path.basename(root) == s and 'SKILL.md' in files:
+                          found = True
+                          break
+                  if not found:
+                      print(f'FAIL: skill {s} not found on disk')
+                      sys.exit(1)
+          print('✓ All skills in skills.sh.json exist on disk')
+          "

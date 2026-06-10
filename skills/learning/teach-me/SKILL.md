@@ -10,9 +10,10 @@ Learn a topic through missions, practice, and feedback.
 
 ## Process
 
-### 1. Check workspace
+### 1. Resolve workspace
 
-`~/Grimoire/Learning/` is the learning workspace. Check if the mission directory exists.
+Default workspace: `~/Grimoire/Learning/`. If it doesn't exist, ask the user:
+"Where do you keep your learning files?" Use their answer as the workspace root.
 
 ### 2. Mission check
 

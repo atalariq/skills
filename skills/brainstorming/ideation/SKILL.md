@@ -1,6 +1,7 @@
 ---
 name: ideation
 description: Explore and validate ideas before committing to a project. Use when you want ideas for what to build, or want to test whether an idea is worth pursuing.
+argument-hint: "What idea or direction do you want to explore?"
 ---
 
 # Ideation — Explore & Validate

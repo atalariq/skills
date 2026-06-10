@@ -1,6 +1,8 @@
 # Learning Record Format
 
-Learning records are files in `~/Grimoire/Learning/<mission-name>/learning-records/`.
+> `<workspace>` defaults to `~/Grimoire/`. The `teach-me` skill resolves this at runtime.
+
+Learning records are files in `<workspace>/Learning/<mission-name>/learning-records/`.
 
 ## Naming
 

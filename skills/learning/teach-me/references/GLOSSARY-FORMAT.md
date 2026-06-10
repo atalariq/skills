@@ -1,6 +1,8 @@
 # Glossary Format
 
-Glossary terms are defined in `~/Grimoire/Learning/<mission-name>/GLOSSARY.md`.
+> `<workspace>` defaults to `~/Grimoire/`. The `teach-me` skill resolves this at runtime.
+
+Glossary terms are defined in `<workspace>/Learning/<mission-name>/GLOSSARY.md`.
 
 ## Structure
 

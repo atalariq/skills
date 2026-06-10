@@ -6,7 +6,7 @@ Use when the user wants to deeply *understand* a domain before building anything
 
 ### 1. Anchor on Concrete Examples
 
-Don't start with abstract theory. Pick 2-3 existing artifacts the user already admires and reverse-engineer their decisions.
+Don't start with abstract theory — "Color theory" as a first document is abstract and unmotivated. Pick 2-3 existing artifacts the user already admires and reverse-engineer their decisions. Start with *reverse-engineering something they love*, then backfill theory as needed.
 
 For a design system: pick colorschemes (Flexoki, Gruvbox, Everforest).
 For a codebase: pick libraries in the same space.
@@ -42,7 +42,7 @@ Turn observations into questions the user must answer for their own work:
 
 ### 5. Scaffold Before You Write
 
-Before the first research document:
+Before the first research document — don't skip this. Without a kanban and research index, the project feels like reading, not building. Visible structure = sustained momentum.
 
 - Create repo structure (README, research/, tokens/)
 - Set up a kanban board with dependency-linked tasks
@@ -53,7 +53,7 @@ This turns research from "I'm just reading" into "I have a project with visible 
 
 ### 6. Write One Deep Document as Anchor
 
-The first research document should be substantial (15-20KB, 400+ lines). It sets the bar for the rest of the research. It also gives the user immediate value — they can read it, share it, reference it.
+The first research document should be substantial (15-20KB, 400+ lines). One deep doc beats four shallow ones — it sets the bar for the rest of the research, gives the user immediate value, and sets quality expectations.
 
 ### 7. Map Remaining Tracks as Stubs
 
@@ -76,8 +76,3 @@ This communicates scope and lets the user choose what's next.
 7. Stubs: 7 remaining research tracks mapped in research/README.md
 ```
 
-## Pitfalls
-
-- **Don't start with theory.** "Color theory" as a first document is abstract and unmotivated. Start with *reverse-engineering something they love*, then backfill theory as needed.
-- **Don't skip scaffolding.** Without a kanban and research index, the project feels like reading, not building. Visible structure = sustained momentum.
-- **One deep doc > five shallow ones.** The first document should be substantial enough to reference later. It sets quality expectations.

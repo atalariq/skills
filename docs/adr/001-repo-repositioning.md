@@ -36,7 +36,7 @@ Reposition the repo from a multi-agent SE pipeline to a personal productivity sk
 
 ### What was added
 - `teach-me` — adapted from mattpocock/skills (MIT). Structured learning with missions, practice, and feedback.
-- `teach-me-web` — web-based companion for Gemini Gems and ChatGPT GPTs. Manual LOAD→TEACH→SAVE sync protocol.
+- `teach-me/platforms/` — platform exports for ChatGPT GPTs and Gemini Gems (not a separate skill).
 
 ### What changed
 - No more auto-chains. No more pipeline. Skills are independent.
@@ -46,11 +46,18 @@ Reposition the repo from a multi-agent SE pipeline to a personal productivity sk
 ## Active skills
 
 - `grill-idea` — explore and validate ideas
+- `grill-decision` — choose between options
 - `teach-me` — structured learning
-- `teach-me-web` — learning via web chatbots
+- `note` — capture insights
 - `session-save` — pause and save
 - `session-load` — resume from handoff
 
 ## Date
 
 2026-06-10
+
+## Errata (2026-06-11)
+
+- `teach-me-web` was never a separate skill — platform exports live in `teach-me/platforms/`
+- Active skills list corrected to include `note` and `grill-decision` which existed at the time
+- See ADR-002 for subsequent renames: `grill-idea` → `ideation`, `grill-decision` → `decide`

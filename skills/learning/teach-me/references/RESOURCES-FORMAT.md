@@ -1,6 +1,8 @@
 # Resources Format
 
-Resources are files in `~/Grimoire/Learning/<mission-name>/RESOURCES.md`.
+> `<workspace>` defaults to `~/Grimoire/`. The `teach-me` skill resolves this at runtime.
+
+Resources are files in `<workspace>/Learning/<mission-name>/RESOURCES.md`.
 
 ## Structure
 

@@ -1,6 +1,8 @@
 # Mission Format
 
-A learning mission is a `MISSION.md` file in `~/Grimoire/Learning/<mission-name>/`.
+> `<workspace>` defaults to `~/Grimoire/`. The `teach-me` skill resolves this at runtime.
+
+A learning mission is a `MISSION.md` file in `<workspace>/Learning/<mission-name>/`.
 
 ```markdown
 # Mission: [Topic Name]
