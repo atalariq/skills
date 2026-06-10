@@ -1,10 +1,10 @@
 ---
-name: grill-decision
+name: decide
 description: Help you choose between known options. Use when you have two or more alternatives and want a structured comparison.
 argument-hint: "What are you deciding between?"
 ---
 
-# Grill Decision — Choose Between Options
+# Decide — Choose Between Options
 
 Compare known alternatives and pick the best one.
 

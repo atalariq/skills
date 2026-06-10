@@ -1,4 +1,4 @@
-# Session Context — atalariq/skills
+# Project Context — atalariq/skills
 
 ## Active context
 
@@ -10,8 +10,8 @@ When the user asks to create, review, or improve a skill — invoke the skill sy
 ## Domain vocabulary
 
 - **Skill** — a SKILL.md document with YAML frontmatter and markdown instructions
-- **grill-idea** — explore and validate ideas before committing
-- **grill-decision** — compare known alternatives and pick the best one
+- **ideation** — explore and validate ideas before committing
+- **decide** — compare known alternatives and pick the best one
 - **teach-me** — structured learning through missions, practice, and feedback
 - **note** — capture an insight to a file
 - **session-save** — compact session into handoff document

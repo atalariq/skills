@@ -18,6 +18,21 @@ Write a concise handoff file to `/tmp/handoff-*.md` (timestamped):
 - **Next session** — what needs to happen now
 - **Suggested skills** — which skills to load
 
+Use this format:
+
+```markdown
+# Handoff — YYYY-MM-DD HH:MM
+
+## Accomplished
+- [bullet list]
+
+## Next
+- [what needs to happen]
+
+## Suggested Skills
+- [skill names to load]
+```
+
 ### 2. Save
 
 Write the file. No sensitive data — redact passwords, tokens, keys.

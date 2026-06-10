@@ -23,9 +23,9 @@ If none exists, say so and ask for context.
 ### 2. Parse
 
 Extract:
-- What was accomplished
-- Next session
-- Suggested skills
+- ## Accomplished
+- ## Next
+- ## Suggested Skills
 
 ### 3. Load
 
