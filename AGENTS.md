@@ -13,17 +13,9 @@ This file is read by ALL agents working on this project.
 
 ### Each Session
 
-1. Start by reading `AGENTS.md`, `CONTEXT.md`, recent ADRs in `docs/adr/`, and `PLAN.md`
+1. Start by reading `AGENTS.md`, `CONTEXT.md`, and recent ADRs in `docs/adr/`
 2. Before coding: load applicable skills from `skills/`
-3. Use git worktrees: `git worktree add .worktrees/<feature> <base-branch>`
-4. Commit with conventional commits (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`)
-5. End session by writing summary to `.hermes/session-notes/`
-
-### Git Worktree Convention
-
-- `.worktrees/<feature-name>/` — one per feature
-- Never commit directly on `main`
-- Finish branch = rebase onto main, cleanup, PR
+3. Commit with conventional commits (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`)
 
 ### Communication
 
@@ -33,7 +25,7 @@ This file is read by ALL agents working on this project.
 ### Agents
 
 - **Planning**: skill authoring, spec writing, ADRs, code review
-- **OpenCode**: skill implementation in worktrees, tests, commits
+- **OpenCode**: skill implementation, tests, commits
 - **Human**: specs approval, final review
 
 ## Skill Authoring Principles
