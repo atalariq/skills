@@ -34,12 +34,12 @@ cp -r skills/* /path/to/your/agent/skills/
 
 | Skill | Description |
 |-------|-------------|
-| [`grill-idea`](skills/grill-idea/SKILL.md) | Explore and validate ideas before committing to a project. |
-| [`grill-decision`](skills/grill-decision/SKILL.md) | Help you choose between known options. |
-| [`teach-me`](skills/teach-me/SKILL.md) | Learn a topic through structured missions with knowledge, practice, and feedback loops. |
-| [`note`](skills/note/SKILL.md) | Capture an insight, thought, or reference to a file. |
-| [`session-save`](skills/session-save/SKILL.md) | Save the current session state for later resumption. |
-| [`session-load`](skills/session-load/SKILL.md) | Load a handoff document and resume from a previous session. |
+| [`grill-idea`](skills/brainstorming/grill-idea/SKILL.md) | Explore and validate ideas before committing to a project. |
+| [`grill-decision`](skills/brainstorming/grill-decision/SKILL.md) | Help you choose between known options. |
+| [`teach-me`](skills/learning/teach-me/SKILL.md) | Learn a topic through structured missions with knowledge, practice, and feedback loops. |
+| [`note`](skills/flow/note/SKILL.md) | Capture an insight, thought, or reference to a file. |
+| [`session-save`](skills/flow/session-save/SKILL.md) | Save the current session state for later resumption. |
+| [`session-load`](skills/flow/session-load/SKILL.md) | Load a handoff document and resume from a previous session. |
 
 ## Archived Skills
 
@@ -61,6 +61,6 @@ These are kept for reference but are no longer maintained. I prefer battle-teste
 
 Several skills were adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT License):
 - `teach-me` — adapted from `teach`
-- `session-save` — direct copy
+- `session-save` — adapted from `handoff`
 
 Original skills: `grill-idea`, `grill-decision`, `note`, `session-load`.

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Brainstorming",
+      "description": "Explore ideas, make decisions, validate concepts before committing.",
+      "skills": ["grill-idea", "grill-decision"]
+    },
+    {
+      "title": "Learning",
+      "description": "Structured learning through missions, practice, and feedback loops.",
+      "skills": ["teach-me"]
+    },
+    {
+      "title": "Flow",
+      "description": "Capture insights and maintain session continuity across work sessions.",
+      "skills": ["note", "session-save", "session-load"]
+    }
+  ]
+}
