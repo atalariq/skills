@@ -20,7 +20,7 @@ This file is read by ALL agents working on this project.
 ### Communication
 
 - Write ADR for any architectural decision (skill merge, rename, repositioning)
-- If stuck, write a `.hermes/blocker.md` with context
+- If stuck, report the blocker and ask for help
 
 ### Agents
 

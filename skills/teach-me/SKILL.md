@@ -37,3 +37,5 @@ Repeat until the user wants to stop or the mission is complete.
 Update the learning record using `references/LEARNING-RECORD-FORMAT.md`.
 
 If the user explicitly asks for an HTML lesson, generate a self-contained HTML file using `references/LESSON-TEMPLATE.html`.
+
+For research-based missions (reverse-engineering existing projects), see `references/deep-research-methodology.md`.

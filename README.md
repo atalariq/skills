@@ -21,8 +21,9 @@ cp -r skills/* /path/to/your/agent/skills/
 
 ## What It Is Used For
 
-- **Ideas** — `grill-idea` to explore and validate project ideas
-- **Learning** — `teach-me` and `teach-me-web` for structured, mission-based learning
+- **Ideas** — `grill-idea` to explore and validate ideas, `grill-decision` to pick between options
+- **Learning** — `teach-me` for structured, mission-based learning
+- **Capture** — `note` to save insights and references
 - **Session continuity** — `session-save` and `session-load` to pause and resume work
 - **Token efficiency** — skills are concise (40-60 lines), with no mandatory ceremony
 - **Platform agnostic** — pure markdown works with every major AI assistant
@@ -34,8 +35,9 @@ cp -r skills/* /path/to/your/agent/skills/
 | Skill | Description |
 |-------|-------------|
 | [`grill-idea`](skills/grill-idea/SKILL.md) | Explore and validate ideas before committing to a project. |
+| [`grill-decision`](skills/grill-decision/SKILL.md) | Help you choose between known options. |
 | [`teach-me`](skills/teach-me/SKILL.md) | Learn a topic through structured missions with knowledge, practice, and feedback loops. |
-| [`teach-me-web`](skills/teach-me-web/SKILL.md) | Learn using a web-based AI chatbot (Gemini Gem or ChatGPT GPT) when file system access is unavailable. |
+| [`note`](skills/note/SKILL.md) | Capture an insight, thought, or reference to a file. |
 | [`session-save`](skills/session-save/SKILL.md) | Save the current session state for later resumption. |
 | [`session-load`](skills/session-load/SKILL.md) | Load a handoff document and resume from a previous session. |
 
@@ -61,4 +63,4 @@ Several skills were adapted from [mattpocock/skills](https://github.com/mattpoco
 - `teach-me` — adapted from `teach`
 - `session-save` — direct copy
 
-Original skills: `grill-idea`, `teach-me-web`, `session-load`.
+Original skills: `grill-idea`, `grill-decision`, `note`, `session-load`.
