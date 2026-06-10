@@ -35,10 +35,11 @@ Review agent-generated code before merging. Focus on four areas specific to agen
 - Are there new dependencies that should be flagged?
 
 **Agent anti-patterns**
-- Dead code: stubs, unused exports, commented-out code
+- Dead code: stubs, unused exports, commented-out code, variables declared+mutated but never read
 - Over-engineering: abstractions for hypothetical future needs
 - Hallucinated APIs: functions/types that don't exist in the project
 - Inconsistent style: formatting, naming, import conventions that drift from the rest of the codebase
+- **XSS via escapeHtml fail**: `escapeHtml` defined with `div.innerHTML = s` (decodes, not escapes) instead of `div.textContent = s`. Or escapeHtml defined but never called on untrusted data injected into innerHTML. Flag BOTH: wrong implementation + missing call sites. The fix uses textContent for true escaping, and separates trusted HTML (authored by us) from untrusted data.
 
 ### 3. Report
 

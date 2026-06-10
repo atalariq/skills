@@ -68,3 +68,4 @@ After committing, suggest the next step:
 
 - The `tdd` skill is available for stricter test-first discipline — load it if the project uses a test framework and you want red-green-refactor cycles
 - Convention rules live in the project's `CONTEXT.md`, not in this skill — read it when working in an unfamiliar codebase
+- For bulk file renames/reorganizations across a repo, see [batch-git-operations.md](references/batch-git-operations.md) — use `execute_code` with Python, not shell loops
