@@ -1,6 +1,6 @@
 ---
 name: session-save
-description: Save the current session state so you can resume later. Use when you want to pause work and continue in another session.
+description: Save the current session state to a handoff file so work can resume later. Use when the user wants to pause and continue in another session. Trigger on "save the session", "handoff", "pause here", "wrap up for now", "I'll continue later", or when a working session is ending with unfinished work.
 argument-hint: "What will the next session be used for?"
 ---
 
@@ -24,12 +24,15 @@ Use this format:
 # Handoff — YYYY-MM-DD HH:MM
 
 ## Accomplished
+
 - [bullet list]
 
 ## Next
+
 - [what needs to happen]
 
 ## Suggested Skills
+
 - [skill names to load]
 ```
 

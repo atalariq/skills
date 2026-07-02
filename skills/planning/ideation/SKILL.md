@@ -1,6 +1,6 @@
 ---
 name: ideation
-description: Explore and validate ideas before committing to a project. Use when you want ideas for what to build, or want to test whether an idea is worth pursuing.
+description: Explore and validate ideas before committing to a project. Use when the user wants ideas for what to build, or wants to test whether an idea is worth pursuing. Trigger on "what should I build", "is this idea any good", "help me brainstorm a project", "validate this idea", or when the user has a raw direction but hasn't committed to it.
 argument-hint: "What idea or direction do you want to explore?"
 ---
 

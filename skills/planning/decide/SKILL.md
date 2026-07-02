@@ -1,6 +1,6 @@
 ---
 name: decide
-description: Help you choose between known options. Use when you have two or more alternatives and want a structured comparison.
+description: Compare known alternatives and pick one with a structured trade-off analysis. Use when the user has two or more concrete options and needs to choose. Trigger on "help me decide", "which should I pick", "X vs Y", "compare these options", or any time the user is weighing named alternatives against each other.
 argument-hint: "What are you deciding between?"
 ---
 

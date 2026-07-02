@@ -69,6 +69,12 @@ The planning skills chain into an ideation-to-Fable pipeline — see [`docs/play
 | [`session-save`](skills/flow/session-save/SKILL.md) | Save the current session state for later resumption.        |
 | [`session-load`](skills/flow/session-load/SKILL.md) | Load a handoff document and resume from a previous session. |
 
+### Meta — author the skills themselves
+
+| Skill                                                   | Description                                                         |
+| ------------------------------------------------------- | ------------------------------------------------------------------- |
+| [`writing-skills`](skills/meta/writing-skills/SKILL.md) | Author or review a SKILL.md so it triggers reliably and stays lean. |
+
 ## Archived Skills
 
 Software engineering pipeline skills have been archived to `skills/_archived/`:
@@ -76,14 +82,19 @@ Software engineering pipeline skills have been archived to `skills/_archived/`:
 
 These are kept for reference but are no longer maintained. I prefer battle-tested external frameworks for SE work.
 
-## Skill Authoring Principles
+## Skill Authoring
 
-1. **Do One Thing and Do It Well.** One skill = one job. If you need "and" to describe it, split it.
-2. **SKILL.md = protocol only.** Process steps + inline guards. Heavy content goes in `references/`.
-3. **Target 40-60 lines.** Over 80 lines = smell. Refactor.
-4. **No Pitfalls/Anti-patterns sections.** Fold rules into the process steps where they apply.
-5. **No auto-chains.** Skills suggest next steps; user decides.
-6. **Frontmatter schema:** `name` + `description`. Optional: `argument-hint`, and `disable-model-invocation` for router/terminal skills that should only run when the user invokes them (`ask-fable`, `fable-prompt`).
+How to write a good SKILL.md is documented in
+[`docs/authoring-skills.md`](docs/authoring-skills.md) — cited to Anthropic's
+official guidance and Matt Pocock's [`mattpocock/skills`](https://github.com/mattpocock/skills).
+The [`writing-skills`](skills/meta/writing-skills/SKILL.md) skill applies it
+interactively when you create or review a skill.
+
+House rules in brief: one skill = one job; SKILL.md is protocol only (heavy
+detail → `references/`); target 40–60 lines (>80 = smell); no
+Pitfalls/Anti-patterns sections; no auto-chains; frontmatter is `name` +
+`description`, plus `argument-hint` / `disable-model-invocation` only when
+functional.
 
 ## Origins
 

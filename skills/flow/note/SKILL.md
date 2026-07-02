@@ -1,6 +1,6 @@
 ---
 name: note
-description: Capture an insight, thought, or reference to a file. Use when you want to save something for later without losing context.
+description: Capture an insight, thought, or reference to a file for later. Use when the user wants to save or jot something without losing context. Trigger on "note this", "save this", "capture this", "jot this down", "remember this for later", or when the user shares something worth keeping but not acting on right now.
 argument-hint: "What would you like to capture?"
 ---
 
@@ -33,6 +33,7 @@ Create the file with a timestamp:
 ```
 
 Tag conventions:
+
 - Use `#topic` format — lowercase, single word or hyphenated
 - Max 3 tags per note
 

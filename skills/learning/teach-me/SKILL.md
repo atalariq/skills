@@ -1,6 +1,6 @@
 ---
 name: teach-me
-description: Learn a topic through structured missions with knowledge, practice, and feedback loops. Use when you want to learn something new, deepen a skill, or work through a learning curriculum.
+description: Learn a topic through structured missions with knowledge, practice, and feedback loops. Use when the user wants to learn something new, deepen a skill, or work through a curriculum over multiple sessions. Trigger on "teach me X", "help me learn X", "I want to get better at X", "start a lesson", or when the user wants guided practice rather than a one-off explanation.
 argument-hint: "What topic or skill do you want to learn?"
 ---
 

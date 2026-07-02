@@ -20,6 +20,11 @@
       "title": "Flow",
       "description": "Capture insights and maintain session continuity across work sessions.",
       "skills": ["note", "session-save", "session-load"]
+    },
+    {
+      "title": "Meta",
+      "description": "Author and maintain the skills themselves.",
+      "skills": ["writing-skills"]
     }
   ]
 }

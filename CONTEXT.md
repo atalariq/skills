@@ -3,11 +3,12 @@
 ## Active context
 
 This project is a personal productivity skills collection.
-Compliant with agentskills.io spec (14 active skills across 4 categories, all validated).
+Compliant with agentskills.io spec (15 active skills across 5 categories, all validated).
 
-Categories: `planning/`, `critique/`, `learning/`, `flow/`.
+Categories: `planning/`, `critique/`, `learning/`, `flow/`, `meta/`.
 
-When the user asks to create, review, or improve a skill — invoke the skill system directly.
+When the user asks to create, review, or improve a skill — use the `writing-skills`
+skill; authoring rules live in `docs/authoring-skills.md`.
 
 ## Domain vocabulary
 
@@ -38,6 +39,10 @@ When the user asks to create, review, or improve a skill — invoke the skill sy
 - **note** — capture an insight to a file
 - **session-save** — compact session into handoff document
 - **session-load** — resume from handoff document
+
+### Meta
+
+- **writing-skills** — author or review a SKILL.md against the repo's authoring rules
 
 ### Shared concepts
 
