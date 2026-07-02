@@ -8,6 +8,17 @@ Built on the [Agent Skills](https://agentskills.io/) open standard.
 
 ## Installation
 
+**Claude Code plugin marketplace** — installs all skills as `/skills:<name>`:
+
+```bash
+/plugin marketplace add atalariq/skills
+/plugin install skills@atalariq
+```
+
+Then invoke, e.g. `/skills:ideation`, `/skills:pre-mortem`, `/skills:writing-skills`.
+
+**Any other agent** — via the [Agent Skills](https://agentskills.io/) standard:
+
 ```bash
 npx skills add atalariq/skills
 ```

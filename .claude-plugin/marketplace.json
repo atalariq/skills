@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "atalariq",
+  "description": "Personal productivity skills for AI assistants — planning, critique, learning, session continuity, and skill authoring.",
+  "owner": {
+    "name": "Atalariq Barra Hadinugraha"
+  },
+  "plugins": [
+    {
+      "name": "skills",
+      "source": "./",
+      "strict": false,
+      "description": "15 markdown skills across planning, critique, learning, flow, and meta. Invoke as /skills:<name> (e.g. /skills:ideation, /skills:pre-mortem, /skills:writing-skills).",
+      "version": "0.1.0",
+      "author": {
+        "name": "Atalariq Barra Hadinugraha"
+      },
+      "homepage": "https://github.com/atalariq/skills",
+      "repository": "https://github.com/atalariq/skills",
+      "license": "MIT",
+      "keywords": [
+        "productivity",
+        "planning",
+        "critique",
+        "learning",
+        "brainstorming",
+        "skills"
+      ],
+      "skills": [
+        "./skills/planning",
+        "./skills/critique",
+        "./skills/learning",
+        "./skills/flow",
+        "./skills/meta"
+      ]
+    }
+  ]
+}
