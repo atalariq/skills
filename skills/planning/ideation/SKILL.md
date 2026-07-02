@@ -21,11 +21,13 @@ Ask ONE question based on what the user said:
 
 ### 2. Explore
 
-Light research, brief:
+Use the web search tool for this step — don't answer from memory. Fast-moving spaces (software, tools, markets) go stale between training runs.
 
-- Who else is doing this?
+- Who else is doing this? Search for existing products or projects, don't assume.
 - Is it growing, saturated, or dead?
 - What do you already know or have?
+
+Completion criterion: at least one search actually run before making a saturation or gap claim.
 
 ### 3. Recommend
 

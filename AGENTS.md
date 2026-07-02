@@ -7,7 +7,7 @@ This file is read by ALL agents working on this project.
 - **Name:** atalariq/skills
 - **Stack:** Skills Collection — Markdown, Shell, Go, TypeScript
 - **Repo:** https://github.com/atalariq/skills
-- **Purpose:** Personal productivity skills — ideation, learning, session continuity
+- **Purpose:** Personal productivity skills — planning, critique, learning, session continuity
 
 ## Workflow Rules
 
@@ -35,7 +35,7 @@ This file is read by ALL agents working on this project.
 3. **Target 40-60 lines.** Over 80 lines = smell. Refactor.
 4. **No Pitfalls/Anti-patterns sections.** Fold rules into the process steps where they apply. Don't duplicate.
 5. **No auto-chains.** Skills suggest next steps; user decides.
-6. **Frontmatter schema:** `name` + `description` only. Optional: `argument-hint`. Nothing else.
+6. **Frontmatter schema:** `name` + `description`. Optional: `argument-hint`, and `disable-model-invocation` for router/terminal skills that should only run on explicit user invocation (`ask-fable`, `fable-prompt`). Nothing else.
 
 ## Agent skills
 

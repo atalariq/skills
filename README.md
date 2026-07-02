@@ -21,8 +21,9 @@ cp -r skills/* /path/to/your/agent/skills/
 
 ## What It Is Used For
 
-- **Ideas** — `ideation` to explore and validate ideas, `decide` to pick between options
-- **Learning** — `teach-me` for structured, mission-based learning
+- **Planning** — go from a raw idea to an executable prompt: `ideation` → `grilling` → `fable-prompt`, with `decide` for concrete choices and `ask-fable` to route you
+- **Critique** — stress-test before you commit: `steelman`, `pre-mortem`, `source-audit`
+- **Learning** — `teach-me` for mission-based curricula, `feynman` to understand deeply, `quiz-me` to test recall
 - **Capture** — `note` to save insights and references
 - **Session continuity** — `session-save` and `session-load` to pause and resume work
 - **Token efficiency** — skills are concise (40-60 lines), with no mandatory ceremony
@@ -30,15 +31,42 @@ cp -r skills/* /path/to/your/agent/skills/
 
 > **For software engineering projects:** I prefer [OpenSpec](https://github.com/Fission-AI/OpenSpec) or [Superpowers](https://github.com/obra/superpowers) for full pipeline SE work. This collection is for productivity, learning, and ideation.
 
+The planning skills chain into an ideation-to-Fable pipeline — see [`docs/playbook-ideation-to-fable.md`](docs/playbook-ideation-to-fable.md) for a worked walkthrough.
+
 ## Active Skills
 
-| Skill | Description |
-|-------|-------------|
-| [`ideation`](skills/brainstorming/ideation/SKILL.md) | Explore and validate ideas before committing to a project. |
-| [`decide`](skills/brainstorming/decide/SKILL.md) | Help you choose between known options. |
-| [`teach-me`](skills/learning/teach-me/SKILL.md) | Learn a topic through structured missions with knowledge, practice, and feedback loops. |
-| [`note`](skills/flow/note/SKILL.md) | Capture an insight, thought, or reference to a file. |
-| [`session-save`](skills/flow/session-save/SKILL.md) | Save the current session state for later resumption. |
+### Planning — shape, lock, and translate a plan
+
+| Skill                                                   | Description                                                                                                        |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| [`ideation`](skills/planning/ideation/SKILL.md)         | Explore and validate an idea before committing to a project.                                                       |
+| [`decide`](skills/planning/decide/SKILL.md)             | Choose between known options with a structured comparison.                                                         |
+| [`grilling`](skills/planning/grilling/SKILL.md)         | Interview you one question at a time until every design decision is explicit.                                      |
+| [`fable-prompt`](skills/planning/fable-prompt/SKILL.md) | Translate a resolved plan into a Claude Fable 5 agent prompt (goal, constraints, feedback signal, stop condition). |
+| [`ask-fable`](skills/planning/ask-fable/SKILL.md)       | Router that points you to the right stage of the ideation-to-Fable pipeline.                                       |
+
+### Critique — stress-test a plan or source
+
+| Skill                                                   | Description                                                                        |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| [`steelman`](skills/critique/steelman/SKILL.md)         | Build the strongest version of the opposing argument, then give an honest verdict. |
+| [`pre-mortem`](skills/critique/pre-mortem/SKILL.md)     | Assume the plan already failed and work backwards to find the causes.              |
+| [`source-audit`](skills/critique/source-audit/SKILL.md) | Audit an article, study, or source for reliability before you rely on it.          |
+
+### Learning — build and test understanding
+
+| Skill                                           | Description                                                                              |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [`teach-me`](skills/learning/teach-me/SKILL.md) | Learn a topic through structured missions with knowledge, practice, and feedback loops.  |
+| [`feynman`](skills/learning/feynman/SKILL.md)   | Explain a concept as simply as possible, then find and fix where understanding is fuzzy. |
+| [`quiz-me`](skills/learning/quiz-me/SKILL.md)   | Run a Socratic quiz to test and solidify understanding of any topic.                     |
+
+### Flow — capture and session continuity
+
+| Skill                                               | Description                                                 |
+| --------------------------------------------------- | ----------------------------------------------------------- |
+| [`note`](skills/flow/note/SKILL.md)                 | Capture an insight, thought, or reference to a file.        |
+| [`session-save`](skills/flow/session-save/SKILL.md) | Save the current session state for later resumption.        |
 | [`session-load`](skills/flow/session-load/SKILL.md) | Load a handoff document and resume from a previous session. |
 
 ## Archived Skills
@@ -55,13 +83,16 @@ These are kept for reference but are no longer maintained. I prefer battle-teste
 3. **Target 40-60 lines.** Over 80 lines = smell. Refactor.
 4. **No Pitfalls/Anti-patterns sections.** Fold rules into the process steps where they apply.
 5. **No auto-chains.** Skills suggest next steps; user decides.
-6. **Frontmatter schema:** `name` + `description` only. Optional: `argument-hint`.
+6. **Frontmatter schema:** `name` + `description`. Optional: `argument-hint`, and `disable-model-invocation` for router/terminal skills that should only run when the user invokes them (`ask-fable`, `fable-prompt`).
 
 ## Origins
 
 Several skills were adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT License):
+
 - `teach-me` — adapted from `teach`
 - `session-save` — adapted from `handoff`
 - `session-load` — adapted from `handoff`
+
+The planning, critique, and remaining learning skills (`grilling`, `steelman`, `pre-mortem`, `fable-prompt`, `ask-fable`, `feynman`, `quiz-me`, `source-audit`) were authored via Claude Web and adapted to this repo's authoring principles.
 
 Original skills: `ideation`, `decide`, `note`.

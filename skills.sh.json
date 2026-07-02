@@ -2,14 +2,19 @@
   "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
   "groupings": [
     {
-      "title": "Brainstorming",
-      "description": "Explore ideas, make decisions, validate concepts before committing.",
-      "skills": ["ideation", "decide"]
+      "title": "Planning",
+      "description": "Shape, lock, and translate a plan — from raw idea to loop-ready prompt.",
+      "skills": ["ideation", "decide", "grilling", "fable-prompt", "ask-fable"]
+    },
+    {
+      "title": "Critique",
+      "description": "Stress-test a plan or source before you rely on it.",
+      "skills": ["steelman", "pre-mortem", "source-audit"]
     },
     {
       "title": "Learning",
-      "description": "Structured learning through missions, practice, and feedback loops.",
-      "skills": ["teach-me"]
+      "description": "Build and test real understanding of any topic.",
+      "skills": ["teach-me", "feynman", "quiz-me"]
     },
     {
       "title": "Flow",
