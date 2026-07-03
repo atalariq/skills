@@ -1,10 +1,32 @@
 # atalariq/skills
 
-A personal productivity skills collection for AI assistants. Markdown-based, no runtime required.
+My complete personal AI workflow, as markdown — not just skills. Everything an
+assistant needs to work the way I work: agent-invoked skills, paste-ready
+prompts, platform custom instructions, and the conventions behind them. No
+runtime required.
 
 Works with OpenCode, Claude Code, Gemini CLI, Cursor, Copilot, and most other AI coding assistants.
 
-Built on the [Agent Skills](https://agentskills.io/) open standard.
+Skills are built on the [Agent Skills](https://agentskills.io/) open standard.
+
+## Four artifact types
+
+| Directory                        | Artifact                                         | Triggered by                              |
+| -------------------------------- | ------------------------------------------------ | ----------------------------------------- |
+| [`skills/`](skills/)             | Agent Skills — interactive, multi-step protocols | the agent (slash command or auto-trigger) |
+| [`prompts/`](prompts/)           | one-shot snippets, pasted into any chat          | me (Espanso `:ai`)                        |
+| [`llm-settings/`](llm-settings/) | always-on custom instructions per platform       | pasted once into platform settings        |
+| [`docs/`](docs/)                 | conventions, ADRs, playbooks                     | humans reading                            |
+
+Skills are canonical: where a prompt duplicates a skill and the skill body is
+paste-ready, the prompt is a symlink to the `SKILL.md` (Espanso strips the
+frontmatter). Each directory's README says when to reach for it.
+
+The core loop for anything non-trivial: **`ideation` → `grilling` →
+`fable-prompt`** — validate the idea, interview until every decision is
+explicit, then compile the resolved plan into an agent prompt with a goal,
+constraints, feedback signal, and stop condition. Worked walkthrough:
+[`docs/playbook-ideation-to-fable.md`](docs/playbook-ideation-to-fable.md).
 
 ## Installation
 
@@ -41,8 +63,6 @@ cp -r skills/* /path/to/your/agent/skills/
 - **Platform agnostic** — pure markdown works with every major AI assistant
 
 > **For software engineering projects:** I prefer [OpenSpec](https://github.com/Fission-AI/OpenSpec) or [Superpowers](https://github.com/obra/superpowers) for full pipeline SE work. This collection is for productivity, learning, and ideation.
-
-The planning skills chain into an ideation-to-Fable pipeline — see [`docs/playbook-ideation-to-fable.md`](docs/playbook-ideation-to-fable.md) for a worked walkthrough.
 
 ## Active Skills
 
