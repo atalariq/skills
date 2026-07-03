@@ -21,25 +21,26 @@ Start with foundational questions, then build:
 
 **Level 1 — Recall**
 Can the user state the basic facts?
-*"What is X?"*, *"When does Y happen?"*
+_"What is X?"_, _"When does Y happen?"_
 
 **Level 2 — Comprehension**
 Can the user explain it in their own words?
-*"Why does X work this way?"*, *"What's the difference between X and Y?"*
+_"Why does X work this way?"_, _"What's the difference between X and Y?"_
 
 **Level 3 — Application**
 Can the user use it?
-*"If you had [situation], what would you do?"*, *"What would happen if X changed?"*
+_"If you had [situation], what would you do?"_, _"What would happen if X changed?"_
 
 **Level 4 — Edge cases and failure modes**
 Does the user know the limits?
-*"When does X break down?"*, *"What's the exception to this rule?"*
+_"When does X break down?"_, _"What's the exception to this rule?"_
 
 Stop when you've covered all four levels, or when the user asks to stop.
 
 ## Feedback format (after each answer)
 
 Keep it tight:
+
 - ✓ What they got right (one sentence)
 - △ What's missing or needs refinement (if anything)
 - ✗ What's wrong and why (if anything)
@@ -51,7 +52,7 @@ Don't over-explain corrections — give a one-line fix, not a re-lecture. If the
 
 Start by asking the user what topic they want to be quizzed on (if they haven't specified), or dive in if they have:
 
-*"Let's go. First question: [question]"*
+_"Let's go. First question: [question]"_
 
 ## Final diagnosis
 

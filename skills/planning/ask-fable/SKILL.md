@@ -10,7 +10,7 @@ Points to the right skill for wherever the user is in the pipeline. Doesn't do t
 
 ## Pipeline
 
-```
+```text
 ideation        -> is this a real problem, worth building?
   |
 grilling        -> resolve the decision tree, lock the design

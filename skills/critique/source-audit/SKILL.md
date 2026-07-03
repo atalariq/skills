@@ -13,33 +13,33 @@ Audit the source across five dimensions, then give a clear verdict. Don't hedge 
 
 ## The five dimensions
 
-**1. Claims vs. evidence**
+### 1. Claims vs. evidence
 
 - Which specific claims lack citations or supporting evidence?
 - Are cited sources actually used correctly (or misrepresented)?
 - Is correlation being presented as causation?
 
-**2. Source quality**
+### 2. Source quality
 
 - Who wrote this? What are their credentials and incentives?
 - Who published this? Do they have a track record of accuracy or an agenda?
 - Is this primary research, secondary reporting, or opinion dressed as fact?
 - How recent is it? Does recency matter for this topic?
 
-**3. Bias signals**
+### 3. Bias signals
 
 - Funding sources — who paid for this research?
 - Selection bias — does it only cite evidence that supports one side?
 - Framing bias — loaded language, cherry-picked quotes, misleading headlines?
 - Publication bias — is this from a source with a known ideological stance?
 
-**4. Coverage gaps**
+### 4. Coverage gaps
 
 - What's conspicuously absent?
 - Are there well-known counterarguments that aren't addressed?
 - Is the sample size, study duration, or scope adequate for the conclusions drawn?
 
-**5. Reproducibility / cross-reference**
+### 5. Reproducibility / cross-reference
 
 - Can you find independent sources making the same claims?
 - Has this been disputed, retracted, or updated since publication?

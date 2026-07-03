@@ -44,7 +44,7 @@ The exact state that ends the loop. Include a max-iteration or timeout fallback 
 
 Use this structure:
 
-```
+```text
 Goal: [one sentence]
 
 Constraints:

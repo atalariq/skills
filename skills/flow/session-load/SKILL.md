@@ -24,9 +24,9 @@ If none exists, say so and ask for context.
 
 Extract:
 
-- ## Accomplished
-- ## Next
-- ## Suggested Skills
+- `## Accomplished`
+- `## Next`
+- `## Suggested Skills`
 
 ### 3. Load
 
