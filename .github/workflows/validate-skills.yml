@@ -7,42 +7,72 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      
+
+      - name: Check for missing SKILL.md
+        run: |
+          for d in $(find skills -mindepth 2 -maxdepth 2 -type d -not -path '*/_archived/*'); do
+            [ -f "$d/SKILL.md" ] || { echo "FAIL: $d has no SKILL.md"; exit 1; }
+          done
+          echo "✓ Every skill directory has a SKILL.md"
+
       - name: Validate frontmatter
         run: |
           for f in $(find skills/ -name 'SKILL.md' -not -path '*/_archived/*'); do
             head -1 "$f" | grep -q '^---$' || { echo "FAIL: $f missing frontmatter"; exit 1; }
             grep -q '^name:' "$f" || { echo "FAIL: $f missing name"; exit 1; }
             grep -q '^description:' "$f" || { echo "FAIL: $f missing description"; exit 1; }
+
+            name=$(sed -n 's/^name: *//p' "$f" | head -1)
+            slug=$(basename "$(dirname "$f")")
+            [ "$name" = "$slug" ] || { echo "FAIL: $f name '$name' != folder '$slug'"; exit 1; }
+            echo "$name" | grep -qE '^[a-z0-9]+(-[a-z0-9]+)*$' || { echo "FAIL: $f name '$name' has invalid characters"; exit 1; }
+            [ "${#name}" -le 64 ] || { echo "FAIL: $f name '$name' exceeds 64 chars"; exit 1; }
+            case "$name" in
+              *anthropic*|*claude*) echo "FAIL: $f name '$name' contains a reserved word"; exit 1 ;;
+            esac
+
+            desc=$(sed -n 's/^description: *//p' "$f" | head -1)
+            [ -n "$desc" ] || { echo "FAIL: $f has an empty description"; exit 1; }
+            desclen=$(printf '%s' "$desc" | wc -c)
+            [ "$desclen" -le 1024 ] || { echo "FAIL: $f description is $desclen chars (max 1024)"; exit 1; }
           done
           echo "✓ All SKILL.md files have valid frontmatter"
-      
+
       - name: Check line counts
         run: |
           for f in $(find skills/ -name 'SKILL.md' -not -path '*/_archived/*'); do
             lines=$(wc -l < "$f")
             if [ "$lines" -gt 80 ]; then
-              echo "WARN: $f is $lines lines (target: 40-60, max: 80)"
+              echo "FAIL: $f is $lines lines (target: 40-60, max: 80)"
+              exit 1
             fi
           done
           echo "✓ Line count check complete"
-      
+
       - name: Check for prohibited sections
         run: |
           for f in $(find skills/ -name '*.md' -not -path '*/_archived/*'); do
-            if grep -q '^## Pitfalls\|^## Anti-patterns' "$f"; then
-              echo "FAIL: $f has prohibited section"
+            if grep -qE '^## (Pitfalls|Anti-patterns|When NOT to use|Calibration)' "$f"; then
+              echo "FAIL: $f has a prohibited section"
               exit 1
             fi
           done
           echo "✓ No prohibited sections found"
-      
+
+      - name: Markdownlint
+        run: |
+          npx --yes markdownlint-cli2@0.13.0 "skills/**/SKILL.md" "!skills/_archived/**"
+
       - name: Validate skills.sh.json references
         run: |
           python3 -c "
           import json, os, sys
           with open('skills.sh.json') as f:
               data = json.load(f)
+          with open('README.md') as f:
+              readme = f.read()
+          with open('CONTEXT.md') as f:
+              context = f.read()
           for g in data['groupings']:
               for s in g['skills']:
                   found = False
@@ -55,5 +85,11 @@ jobs:
                   if not found:
                       print(f'FAIL: skill {s} not found on disk')
                       sys.exit(1)
-          print('✓ All skills in skills.sh.json exist on disk')
+                  if f'[\`{s}\`]' not in readme:
+                      print(f'FAIL: skill {s} missing from README.md')
+                      sys.exit(1)
+                  if f'**{s}**' not in context:
+                      print(f'FAIL: skill {s} missing from CONTEXT.md')
+                      sys.exit(1)
+          print('✓ All skills registered in skills.sh.json, README.md, and CONTEXT.md')
           "
