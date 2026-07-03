@@ -49,11 +49,13 @@ are the only text preloaded before the skill triggers. Write it to these rules:
 - [ ] Only functional frontmatter keys
 - [ ] Body <80 lines, what-to-do not why, no anti-pattern sections, no auto-chain
 - [ ] Heavy detail in `references/`
+- [ ] Passes markdownlint
 
 ### 5. Register and validate
 
 Add the skill to `skills.sh.json`, the README table, and `CONTEXT.md`. Then run
-the frontmatter/line/section checks (mirrors `.github/workflows/validate-skills.yml`).
+the checks `.github/workflows/validate-skills.yml` runs in CI (§9 of the
+guideline lists them).
 
 ### 6. Wrap up
 

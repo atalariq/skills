@@ -104,7 +104,9 @@ This mirrors Anthropic's "small, composable" design principle. [7]
 Platform soft cap is <500 lines. **This repo targets 40–60 lines; >80 lines is a
 smell — refactor.** **[house]** These prompt-driven productivity skills are
 simple enough that the stricter cap keeps them sharp and cheap, consistent with
-the "keep the body concise" principle in §4. The CI validator warns above 80.
+the "keep the body concise" principle in §4. The CI validator fails above 80.
+Line count is the only enforced size budget — this repo doesn't define a
+separate word cap.
 
 ## 8. Checklist before you ship
 
@@ -113,10 +115,22 @@ the "keep the body concise" principle in §4. The CI validator warns above 80.
 - [ ] Only functional frontmatter keys present
 - [ ] Body under 80 lines, states what-to-do not why
 - [ ] Numbered process; execution mode declared if prompt-driven
-- [ ] No anti-pattern / pitfalls sections; guards inlined
+- [ ] No `## Pitfalls`, `## Anti-patterns`, `## When NOT to use`, or
+      `## Calibration` sections; guards inlined
 - [ ] No auto-chaining
 - [ ] Heavy detail moved to `references/`
 - [ ] Registered in `skills.sh.json`, README table, and `CONTEXT.md`
+
+## 9. Automated enforcement
+
+`.github/workflows/validate-skills.yml` runs on every push/PR and fails the
+build on: missing/invalid frontmatter, `name` not matching its folder or
+failing the charset/length/reserved-word rule, `description` empty or over
+1024 chars, a skill directory with no `SKILL.md`, a body over 80 lines, a
+banned section header, markdownlint errors, or a skill missing from
+`skills.sh.json`/README/`CONTEXT.md`. This is the enforceable subset of the
+checklist above, not a replacement for it — if you add a rule to this doc,
+add its check to the workflow too.
 
 ## References
 
