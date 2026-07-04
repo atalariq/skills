@@ -63,6 +63,29 @@ jobs:
         run: |
           npx --yes markdownlint-cli2@0.13.0 "skills/**/SKILL.md" "!skills/_archived/**"
 
+      - name: Validate marketplace.json skill paths
+        run: |
+          python3 -c "
+          import json, os, sys
+          with open('.claude-plugin/marketplace.json') as f:
+              data = json.load(f)
+          for plugin in data['plugins']:
+              for path in plugin.get('skills', []):
+                  full = path.lstrip('./')
+                  if not os.path.isdir(full):
+                      print(f'FAIL: {path} does not exist')
+                      sys.exit(1)
+                  found = any(
+                      os.path.isfile(os.path.join(full, entry, 'SKILL.md'))
+                      for entry in os.listdir(full)
+                      if os.path.isdir(os.path.join(full, entry))
+                  )
+                  if not found:
+                      print(f'FAIL: {path} has no <name>/SKILL.md subdirectories')
+                      sys.exit(1)
+          print('✓ All marketplace.json skill paths are valid')
+          "
+
       - name: Validate skills.sh.json references
         run: |
           python3 -c "

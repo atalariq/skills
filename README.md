@@ -56,7 +56,7 @@ cp -r skills/* /path/to/your/agent/skills/
 
 - **Planning** — go from a raw idea to an executable prompt: `ideation` → `grilling` → `fable-prompt`, with `decide` for concrete choices and `ask-fable` to route you
 - **Critique** — stress-test before you commit: `steelman`, `pre-mortem`, `source-audit`
-- **Learning** — `teach-me` for mission-based curricula, `feynman` to understand deeply, `quiz-me` to test recall
+- **Learning** — `teach-me` for mission-based curricula, `feynman` to understand deeply, `quiz-me` to test recall, `roadmap-draft` to plan the path, `note-review` to audit a note by retrieval, `flashcard-draft` to turn notes into Anki cards
 - **Capture** — `note` to save insights and references
 - **Session continuity** — `session-save` and `session-load` to pause and resume work
 - **Token efficiency** — skills are concise (40-60 lines), with no mandatory ceremony
@@ -86,11 +86,14 @@ cp -r skills/* /path/to/your/agent/skills/
 
 ### Learning — build and test understanding
 
-| Skill                                           | Description                                                                              |
-| ----------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| [`teach-me`](skills/learning/teach-me/SKILL.md) | Learn a topic through structured missions with knowledge, practice, and feedback loops.  |
-| [`feynman`](skills/learning/feynman/SKILL.md)   | Explain a concept as simply as possible, then find and fix where understanding is fuzzy. |
-| [`quiz-me`](skills/learning/quiz-me/SKILL.md)   | Run a Socratic quiz to test and solidify understanding of any topic.                     |
+| Skill                                                         | Description                                                                              |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [`teach-me`](skills/learning/teach-me/SKILL.md)               | Learn a topic through structured missions with knowledge, practice, and feedback loops.  |
+| [`feynman`](skills/learning/feynman/SKILL.md)                 | Explain a concept as simply as possible, then find and fix where understanding is fuzzy. |
+| [`quiz-me`](skills/learning/quiz-me/SKILL.md)                 | Run a Socratic quiz to test and solidify understanding of any topic.                     |
+| [`roadmap-draft`](skills/learning/roadmap-draft/SKILL.md)     | Draft a learning roadmap of references and exploratory questions — never answers.        |
+| [`note-review`](skills/learning/note-review/SKILL.md)         | Review one note by retrieval practice: quiz from memory first, then reveal gaps.         |
+| [`flashcard-draft`](skills/learning/flashcard-draft/SKILL.md) | Turn a note into an Anki-import-ready flashcard file (tab-separated, zero hand-editing). |
 
 ### Flow — capture and session continuity
 

@@ -3,7 +3,7 @@
 ## Active context
 
 This project is a personal productivity skills collection.
-Compliant with agentskills.io spec (15 active skills across 5 categories, all validated).
+Compliant with agentskills.io spec (18 active skills across 5 categories, all validated).
 
 Categories: `planning/`, `critique/`, `learning/`, `flow/`, `meta/`.
 
@@ -33,6 +33,9 @@ skill; authoring rules live in `docs/authoring-skills.md`.
 - **teach-me** — structured learning through missions, practice, and feedback
 - **feynman** — explain a concept simply, then diagnose and fix fuzzy understanding
 - **quiz-me** — Socratic quiz that tests recall from simple to edge cases
+- **roadmap-draft** — draft a learning roadmap of references and exploratory questions, never answers
+- **note-review** — retrieval-first review of one note: quiz from memory, then reveal gaps
+- **flashcard-draft** — turn a note into an Anki-import-ready tab-separated flashcard file
 
 ### Flow
 

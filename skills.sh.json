@@ -14,7 +14,14 @@
     {
       "title": "Learning",
       "description": "Build and test real understanding of any topic.",
-      "skills": ["teach-me", "feynman", "quiz-me"]
+      "skills": [
+        "teach-me",
+        "feynman",
+        "quiz-me",
+        "roadmap-draft",
+        "note-review",
+        "flashcard-draft"
+      ]
     },
     {
       "title": "Flow",
